@@ -1,58 +1,161 @@
-cmake_minimum_required(VERSION 3.1.0 FATAL_ERROR)
-# CMP0000: Call the cmake_minimum_required() command at the beginning of the top-level
-# CMakeLists.txt file even before calling the project() command.
-# The cmake_minimum_required(VERSION) command implicitly invokes the cmake_policy(VERSION)
-# command to specify that the current project code is written for the given range of CMake
-# versions.
-project( organizer )
+cmake_minimum_required(VERSION 3.18.0 FATAL_ERROR)
+
+project(organizer)
+
+set(ORGANIZER_VERSION 0.7.4)
+set(LXQTBT_MINIMUM_VERSION 2.4.0)
+set(LXQT_MINIMUM_VERSION 2.4.0)
+
+option(UPDATE_TRANSLATIONS "Update source translation translations/*.ts files" OFF)
 
 include(GNUInstallDirs)
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-
-# Minimum Versions
-set(LXQT_MINIMUM_VERSION "0.14.1")
-set(QT_MINIMUM_VERSION "5.7.1")
-
-find_package(Qt5Core ${QT_MINIMUM_VERSION} REQUIRED)
-find_package(Qt5DBus ${QT_MINIMUM_VERSION} REQUIRED)
-find_package(Qt5Gui ${QT_MINIMUM_VERSION} REQUIRED)
-find_package(Qt5LinguistTools ${QT_MINIMUM_VERSION} REQUIRED)
-find_package(Qt5Widgets ${QT_MINIMUM_VERSION} REQUIRED)
-find_package(Qt5Sql ${QT_MINIMUM_VERSION} REQUIRED)
-find_package(Qt5Svg ${QT_MINIMUM_VERSION} REQUIRED)
-find_package(Qt5Xml ${QT_MINIMUM_VERSION} REQUIRED)
+find_package(lxqt2-build-tools ${LXQTBT_MINIMUM_VERSION} REQUIRED)
 find_package(lxqt ${LXQT_MINIMUM_VERSION} REQUIRED)
-message(STATUS "Building with Qt${Qt5Core_VERSION}")
+find_package(Qt6 REQUIRED COMPONENTS Widgets Sql Xml Multimedia Svg LinguistTools)
 
-# Version
-set(ORGANIZER_MAJOR_VERSION 0)
-set(ORGANIZER_MINOR_VERSION 0)
-set(ORGANIZER_PATCH_VERSION 1)
-
-set(ORGANIZER_VERSION ${ORGANIZER_MAJOR_VERSION}.${ORGANIZER_MINOR_VERSION}.${ORGANIZER_PATCH_VERSION})
-add_definitions("-DORGANIZER_VERSION=\"${ORGANIZER_VERSION}\"")
-
+include(LXQtConfigVars)
+include(LXQtTranslateTs)
+include(LXQtTranslateDesktop)
+include(Qt6TranslationLoader)
 include(LXQtPreventInSourceBuilds)
 include(LXQtCompilerSettings NO_POLICY_SCOPE)
 
-# Added by LXQtCompilerSettings. Code refactoring need before using them
+# LXQtCompilerSettings adds these, but organizer still uses foreach and
+# implicit Qt string conversions in existing source.
 remove_definitions(
+    -DQT_NO_CAST_FROM_ASCII
+    -DQT_NO_CAST_TO_ASCII
+    -DQT_NO_URL_CAST_FROM_STRING
+    -DQT_NO_CAST_FROM_BYTEARRAY
     -DQT_NO_FOREACH
 )
 
-# Translations **********************************
-# include(LXQtTranslate)
+message(STATUS "Building ${PROJECT_NAME} ${ORGANIZER_VERSION} with Qt ${Qt6_VERSION}")
 
-add_subdirectory(src)
-add_subdirectory(scripts)
+add_definitions(-DORGANIZER_VERSION="${ORGANIZER_VERSION}")
 
-# install(FILES
-#     man/organzier.1
-#     DESTINATION "${CMAKE_INSTALL_MANDIR}/man1"
-#    COMPONENT Runtime
-# )
+# Headers carrying Q_OBJECT, fed to moc.
+set(ORGANIZER_HEADERS
+    src/dialogappointment.h
+    src/dialogappointmentupdate.h
+    src/dialogcontact.h
+    src/dialogpreferences.h
+    src/dialogrepeatappointment.h
+    src/dialogupcomingbirthdays.h
+    src/dialogupcomingschedule.h
+    src/mainwindow.h
+    src/proxymodelcontacts.h
+)
 
+set(ORGANIZER_SOURCES
+    src/main.cpp
+    src/mainwindow.cpp
+    src/birthdaylistmodel.cpp
+    src/contactmodel.cpp
+    src/daylistmodel.cpp
+    src/dbmanager.cpp
+    src/dialogappointment.cpp
+    src/dialogappointmentupdate.cpp
+    src/dialogcontact.cpp
+    src/dialogpreferences.cpp
+    src/dialogrepeatappointment.cpp
+    src/dialogupcomingbirthdays.cpp
+    src/dialogupcomingschedule.cpp
+    src/proxymodelcontacts.cpp
+    src/schedulelistmodel.cpp
+)
+
+set(ORGANIZER_FORMS
+    src/dialogappointment.ui
+    src/dialogappointmentupdate.ui
+    src/dialogcontact.ui
+    src/dialogpreferences.ui
+    src/dialogrepeatappointment.ui
+    src/dialogupcomingbirthdays.ui
+    src/dialogupcomingschedule.ui
+    src/mainwindow.ui
+)
+
+set(ORGANIZER_RESOURCES
+    src/icons.qrc
+    src/sounds.qrc
+)
+
+set(ORGANIZER_TRANSLATIONS_INSTALL_DIR
+    "${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/translations"
+)
+set(ORGANIZER_TRANSLATIONS_LOADER_DIR
+    "${CMAKE_INSTALL_FULL_DATADIR}/${PROJECT_NAME}/translations"
+)
+
+QT6_WRAP_UI(ORGANIZER_UI ${ORGANIZER_FORMS})
+QT6_WRAP_CPP(ORGANIZER_MOC ${ORGANIZER_HEADERS})
+QT6_ADD_RESOURCES(ORGANIZER_RCC ${ORGANIZER_RESOURCES})
+
+lxqt_translate_ts(ORGANIZER_QM_FILES
+    UPDATE_TRANSLATIONS ${UPDATE_TRANSLATIONS}
+    SOURCES
+        ${ORGANIZER_SOURCES}
+        ${ORGANIZER_HEADERS}
+        ${ORGANIZER_FORMS}
+    TRANSLATION_DIR
+        src/translations
+    INSTALL_DIR
+        "${ORGANIZER_TRANSLATIONS_INSTALL_DIR}"
+)
+
+qt6_translation_loader(
+    ORGANIZER_QM_LOADER
+    "${ORGANIZER_TRANSLATIONS_LOADER_DIR}"
+    ${PROJECT_NAME}
+)
+
+lxqt_translate_desktop(DESKTOP_FILES
+    SOURCES
+        "${CMAKE_SOURCE_DIR}/organizer.desktop.in"
+    TRANSLATION_DIR
+        src/translations
+    USE_YAML
+)
+
+include_directories(
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_BINARY_DIR}
+)
+
+add_executable(${PROJECT_NAME}
+    ${ORGANIZER_SOURCES}
+    ${ORGANIZER_UI}
+    ${ORGANIZER_MOC}
+    ${ORGANIZER_RCC}
+    ${ORGANIZER_QM_FILES}
+    ${ORGANIZER_QM_LOADER}
+    ${DESKTOP_FILES}
+)
+
+set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 17)
+set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD_REQUIRED ON)
+
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE
+        Qt6::Widgets
+        Qt6::Sql
+        Qt6::Xml
+        Qt6::Multimedia
+        Qt6::Svg
+        lxqt
+)
+
+install(TARGETS ${PROJECT_NAME}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    COMPONENT Runtime
+)
+install(FILES src/icons/organizer.svg
+    DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/scalable/apps
+    COMPONENT Runtime
+)
+install(FILES ${DESKTOP_FILES}
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+    COMPONENT Runtime
+)

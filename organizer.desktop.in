@@ -1,0 +1,16 @@
+[Desktop Entry]
+TryExec=organizer
+Exec=organizer %F
+Icon=organizer
+Terminal=false
+Type=Application
+MimeType=application/x-sharedlib;
+Categories=Qt;Utility;
+StartupNotify=false
+Keywords=Organizer;Appointments;Notifications;PIM;
+Actions=new-window;
+
+[Desktop Action new-window]
+Exec=organizer --win
+
+#TRANSLATIONS_DIR=src/translations

@@ -34,9 +34,8 @@
 #include <QXmlStreamWriter>
 #include <QDomDocument>
 #include <QTableWidgetItem>
-#include <QSettings>
 
-#include <QSound>
+#include <QSoundEffect>
 #include <QLocale>
 
 #include "appointment.h"
@@ -75,6 +74,9 @@ public:
 
     //Timers
     QTimer *timer;
+
+    //Audio
+    QSoundEffect *soundEffect;
 
     //Reminders
     void checkForReminders();

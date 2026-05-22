@@ -16,13 +16,28 @@
  *   along with this program.  If not, see <http://www.gnu.org/licenses/>. *
  ***************************************************************************/
 #include "mainwindow.h"
-#include <QApplication>
+
+#include <LXQt/SingleApplication>
+
+#include <QCommandLineParser>
 
 
 int main(int argc, char *argv[])
 {
-    QApplication a(argc, argv);
+    LXQt::SingleApplication a(argc, argv);
+
+    QCommandLineParser parser;
+    parser.setApplicationDescription(QStringLiteral("Organizer"));
+    const QString versionInfo = QStringLiteral(ORGANIZER_VERSION
+                                               "\nliblxqt   " LXQT_VERSION
+                                               "\nQt        " QT_VERSION_STR);
+    a.setApplicationVersion(versionInfo);
+    parser.addVersionOption();
+    parser.addHelpOption();
+    parser.process(a);
+
     MainWindow w;
+    a.setActivationWindow(&w);
     w.show();
     return a.exec();
 }
