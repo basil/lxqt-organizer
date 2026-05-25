@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RecurrenceEditor</class>
+ <widget class="QGroupBox" name="RecurrenceEditor">
+  <property name="title">
+   <string>Repeat</string>
+  </property>
+  <property name="checkable">
+   <bool>true</bool>
+  </property>
+  <property name="checked">
+   <bool>false</bool>
+  </property>
+  <layout class="QGridLayout" name="gridLayout" columnstretch="0,0,0,0,0,1">
+   <item row="0" column="0">
+    <widget class="QLabel" name="frequencyLabel">
+     <property name="text">
+      <string>Frequency</string>
+     </property>
+     <property name="buddy">
+      <cstring>frequencyCombo</cstring>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QComboBox" name="frequencyCombo"/>
+   </item>
+   <item row="0" column="2">
+    <widget class="QLabel" name="intervalLabel">
+     <property name="text">
+      <string>Every</string>
+     </property>
+     <property name="buddy">
+      <cstring>intervalSpin</cstring>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="3">
+    <widget class="QSpinBox" name="intervalSpin">
+     <property name="minimum">
+      <number>1</number>
+     </property>
+     <property name="maximum">
+      <number>999</number>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="4">
+    <widget class="QComboBox" name="unitCombo"/>
+   </item>
+   <item row="1" column="0">
+    <widget class="QLabel" name="endLabel">
+     <property name="text">
+      <string>Ends</string>
+     </property>
+     <property name="buddy">
+      <cstring>endModeCombo</cstring>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QComboBox" name="endModeCombo"/>
+   </item>
+   <item row="1" column="2" colspan="2">
+    <widget class="QDateEdit" name="endDateEdit">
+     <property name="calendarPopup">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="4">
+    <widget class="QSpinBox" name="countSpin">
+     <property name="minimum">
+      <number>1</number>
+     </property>
+     <property name="maximum">
+      <number>999</number>
+     </property>
+     <property name="suffix">
+      <string> occurrences</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="1" colspan="4">
+    <widget class="QWidget" name="weeklyDaysWidget" native="true"/>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="monthlyPatternLabel">
+     <property name="text">
+      <string>Monthly pattern</string>
+     </property>
+     <property name="buddy">
+      <cstring>monthlyPatternCombo</cstring>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="1" colspan="4">
+    <widget class="QComboBox" name="monthlyPatternCombo"/>
+   </item>
+   <item row="4" column="0">
+    <widget class="QLabel" name="yearlyMonthsLabel">
+     <property name="text">
+      <string>Yearly months</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="1" colspan="4">
+    <widget class="QWidget" name="yearlyMonthsWidget" native="true"/>
+   </item>
+   <item row="5" column="0">
+    <widget class="QLabel" name="yearlyDatesLabel">
+     <property name="text">
+      <string>Month days</string>
+     </property>
+     <property name="buddy">
+      <cstring>yearlyDatesLine</cstring>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="1" colspan="4">
+    <widget class="QLineEdit" name="yearlyDatesLine">
+     <property name="placeholderText">
+      <string>1, 15, -1</string>
+     </property>
+     <property name="toolTip">
+      <string>Comma-separated month days from -31 to 31, excluding 0.</string>
+     </property>
+    </widget>
+   </item>
+   <item row="6" column="0">
+    <widget class="QLabel" name="yearlyDaysLabel">
+     <property name="text">
+      <string>Year days</string>
+     </property>
+     <property name="buddy">
+      <cstring>yearlyDaysLine</cstring>
+     </property>
+    </widget>
+   </item>
+   <item row="6" column="1" colspan="4">
+    <widget class="QLineEdit" name="yearlyDaysLine">
+     <property name="placeholderText">
+      <string>1, 60, -1</string>
+     </property>
+     <property name="toolTip">
+      <string>Comma-separated year days from -366 to 366, excluding 0.</string>
+     </property>
+    </widget>
+   </item>
+   <item row="7" column="0">
+    <widget class="QLabel" name="yearlyPositionsLabel">
+     <property name="text">
+      <string>Weekdays</string>
+     </property>
+     <property name="buddy">
+      <cstring>yearlyPositionsLine</cstring>
+     </property>
+    </widget>
+   </item>
+   <item row="7" column="1" colspan="4">
+    <widget class="QLineEdit" name="yearlyPositionsLine">
+     <property name="placeholderText">
+      <string>0:2, 0:4, -1:5</string>
+     </property>
+     <property name="toolTip">
+      <string>Comma-separated ordinal:weekday pairs. Weekday is 1=Monday to 7=Sunday; ordinal may be -53 to 53, including 0 for every matching weekday.</string>
+     </property>
+    </widget>
+   </item>
+   <item row="8" column="0">
+    <widget class="QLabel" name="weekNumbersLabel">
+     <property name="text">
+      <string>Week numbers</string>
+     </property>
+     <property name="buddy">
+      <cstring>weekNumbersLine</cstring>
+     </property>
+    </widget>
+   </item>
+   <item row="8" column="1" colspan="4">
+    <widget class="QLineEdit" name="weekNumbersLine">
+     <property name="placeholderText">
+      <string>1, 13, -1</string>
+     </property>
+     <property name="toolTip">
+      <string>Comma-separated ISO week numbers from -53 to 53, excluding 0.</string>
+     </property>
+    </widget>
+   </item>
+   <item row="9" column="0">
+    <widget class="QLabel" name="setPositionsLabel">
+     <property name="text">
+      <string>Set positions</string>
+     </property>
+     <property name="buddy">
+      <cstring>setPositionsLine</cstring>
+     </property>
+    </widget>
+   </item>
+   <item row="9" column="1" colspan="4">
+    <widget class="QLineEdit" name="setPositionsLine">
+     <property name="placeholderText">
+      <string>1, -1</string>
+     </property>
+     <property name="toolTip">
+      <string>Comma-separated BYSETPOS values from -366 to 366, excluding 0.</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

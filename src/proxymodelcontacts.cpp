@@ -19,12 +19,14 @@
 #include "proxymodelcontacts.h"
 
 ProxyModelContacts::ProxyModelContacts(QObject *parent)
+    : QSortFilterProxyModel(parent)
 {
-     Q_UNUSED(parent)
+    setFilterCaseSensitivity(Qt::CaseInsensitive);
+    setFilterKeyColumn(-1);
+    setSortCaseSensitivity(Qt::CaseInsensitive);
 }
 
 QVariant ProxyModelContacts::headerData(int section, Qt::Orientation orientation,
                                 int role) const {
     return sourceModel()->headerData(section, orientation,
                                      role); }
-

@@ -23,8 +23,10 @@
 #include <QList>
 #include <QDate>
 #include <QDebug>
-#include "contact.h"
+#include "contactsnapshot.h"
 #include "birthdaylistmodel.h"
+#include "printdialog.h"
+#include "reportbuilder.h"
 
 namespace Ui {
 class DialogUpcomingBirthdays;
@@ -36,14 +38,17 @@ class DialogUpcomingBirthdays : public QDialog
 
 public:
     explicit DialogUpcomingBirthdays(QWidget *parent = nullptr,
-                                     QList<Contact> *contactList=nullptr);
+                                     QList<ContactSnapshot> *contactList=nullptr);
     ~DialogUpcomingBirthdays();
     QString t_title=QStringLiteral("Upcoming Birthdays (Next Seven Days)");
     void setTitleTranslation(QString translation);
 
 private:
+    PrintListingRequest printRequest() const;
+    void printListing(PrintDialog::OutputMode defaultOutputMode = PrintDialog::OutputMode::Print);
+
     Ui::DialogUpcomingBirthdays *ui;
-    QList<Contact> dialogContactList;
+    QList<ContactSnapshot> dialogContactList;
     QList<QString> birthdayList;
     BirthdayListModel *birthdayListModel;
 };

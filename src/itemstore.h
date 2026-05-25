@@ -1,0 +1,233 @@
+#ifndef ITEMSTORE_H
+#define ITEMSTORE_H
+
+#include "collectionservice.h"
+#include "storageoperationresult.h"
+
+#include <QHash>
+#include <QMutex>
+#include <QMutexLocker>
+#include <QSet>
+
+#include <memory>
+#include <optional>
+
+class VdirIoScheduler;
+
+// @thread any-thread-with-mutex; repository cache mutations are mutex-protected,
+// repository calls are serialized by VdirIoScheduler.
+template <typename Repository, CollectionKind Kind> class ItemStore
+{
+public:
+    struct CheckedItem
+    {
+        std::optional<Collection> collection;
+        StorageRef storage;
+        StorageStatus status = StorageStatus::IoError;
+
+        bool isValid() const { return status == StorageStatus::Ok && collection.has_value() && storage.isValid(); }
+    };
+
+    explicit ItemStore(const CollectionService &collections, const VdirIoScheduler &vdirIo)
+        : m_collections(collections)
+        , m_vdirIo(vdirIo)
+    {}
+
+    std::optional<Collection> collectionForRead(const QString &collectionId) const
+    {
+        if constexpr (Kind == CollectionKind::Calendar)
+        {
+            return m_collections.calendarForRead(collectionId);
+        }
+        else
+        {
+            return m_collections.addressBookForRead(collectionId);
+        }
+    }
+
+    std::optional<Collection> collectionForWrite(const QString &collectionId) const
+    {
+        if constexpr (Kind == CollectionKind::Calendar)
+        {
+            return m_collections.calendarForWrite(collectionId);
+        }
+        else
+        {
+            return m_collections.addressBookForWrite(collectionId);
+        }
+    }
+
+    StorageStatus writeFailureStatus(const QString &collectionId) const
+    {
+        if constexpr (Kind == CollectionKind::Calendar)
+        {
+            return m_collections.calendarWriteFailureStatus(collectionId);
+        }
+        else
+        {
+            return m_collections.addressBookWriteFailureStatus(collectionId);
+        }
+    }
+
+    const VdirIoScheduler &vdirIo() const { return m_vdirIo; }
+
+    std::shared_ptr<Repository> repositoryForCollection(const Collection &collection) const
+    {
+        QMutexLocker locker(&m_repositoriesMutex);
+        // Keep repositories shared so workers that started before a catalog
+        // reload can finish against the vdir/cache instance they validated.
+        const auto cached = m_repositories.constFind(collection.id);
+        if (cached != m_repositories.constEnd() && (*cached)->collection() == collection)
+        {
+            return *cached;
+        }
+
+        const std::shared_ptr<Repository> repository = std::make_shared<Repository>(collection, m_vdirIo);
+        m_repositories.insert(collection.id, repository);
+        return repository;
+    }
+
+    CheckedItem checkedItemForWrite(const QString &collectionId, const QString &href, const QString &etag) const
+    {
+        CheckedItem checked;
+        if (href.isEmpty())
+        {
+            checked.status = StorageStatus::Unsupported;
+            return checked;
+        }
+        if (etag.isEmpty())
+        {
+            checked.status = StorageStatus::Conflict;
+            return checked;
+        }
+
+        const std::optional<Collection> readCollection = collectionForRead(collectionId);
+        if (!readCollection)
+        {
+            checked.status = StorageStatus::NotFound;
+            return checked;
+        }
+
+        const std::shared_ptr<Repository> readRepository = repositoryForCollection(*readCollection);
+        if (!readRepository->isValid())
+        {
+            checked.status = StorageStatus::IoError;
+            return checked;
+        }
+
+        StorageRef currentStorage;
+        const StorageStatus checkStatus = readRepository->checkCurrentItem(href, etag, &currentStorage);
+        if (checkStatus != StorageStatus::Ok)
+        {
+            checked.status = checkStatus;
+            return checked;
+        }
+
+        const std::optional<Collection> writeCollection = collectionForWrite(collectionId);
+        if (!writeCollection)
+        {
+            checked.status = writeFailureStatus(collectionId);
+            return checked;
+        }
+        if (!repositoryForCollection(*writeCollection)->isValid())
+        {
+            checked.status = StorageStatus::IoError;
+            return checked;
+        }
+
+        checked.collection = writeCollection;
+        checked.storage = StorageRef{writeCollection->id, currentStorage.href, currentStorage.etag};
+        checked.status = StorageStatus::Ok;
+        return checked;
+    }
+
+    StorageStatus removeCheckedItem(const CheckedItem &checked) const
+    {
+        if (!checked.isValid())
+        {
+            return checked.status;
+        }
+
+        return repositoryForCollection(*checked.collection)->remove(checked.storage);
+    }
+
+    StorageStatus rollbackInsertedItem(const std::optional<Collection> &collection, const StorageRef &inserted) const
+    {
+        if (!collection)
+        {
+            return StorageStatus::NotFound;
+        }
+
+        return repositoryForCollection(*collection)->remove(inserted);
+    }
+
+    MoveOutcome commitCrossCollectionMove(const CheckedItem &source,
+                                          const std::optional<Collection> &destinationCollection,
+                                          const StorageRef &inserted) const
+    {
+        CrossCollectionMoveOutcome outcome;
+        outcome.sourceStorage = source.storage;
+        outcome.destinationStorage = inserted;
+        outcome.sourceRemoveStatus = removeCheckedItem(source);
+        if (outcome.sourceRemoveStatus == StorageStatus::Ok)
+        {
+            return MoveOutcome::crossCollection(outcome);
+        }
+
+        outcome.destinationCleanupAttempted = true;
+        outcome.rollbackStatus = rollbackInsertedItem(destinationCollection, inserted);
+        return MoveOutcome::crossCollection(outcome);
+    }
+
+    void clearCache() const
+    {
+        QMutexLocker locker(&m_repositoriesMutex);
+        m_repositories.clear();
+    }
+
+    void clearCacheForCollections(const QSet<QString> &collectionIds) const
+    {
+        if (collectionIds.isEmpty())
+        {
+            return;
+        }
+
+        QMutexLocker locker(&m_repositoriesMutex);
+        for (const QString &collectionId : collectionIds)
+        {
+            m_repositories.remove(collectionId);
+        }
+    }
+
+    void retainRepositoriesForCollections(const QList<Collection> &collections) const
+    {
+        QHash<QString, Collection> current;
+        for (const Collection &collection : collections)
+        {
+            current.insert(collection.id, collection);
+        }
+
+        QMutexLocker locker(&m_repositoriesMutex);
+        for (auto it = m_repositories.begin(); it != m_repositories.end();)
+        {
+            const auto collectionIt = current.constFind(it.key());
+            if (collectionIt == current.constEnd() || (*it)->collection() != collectionIt.value())
+            {
+                it = m_repositories.erase(it);
+            }
+            else
+            {
+                ++it;
+            }
+        }
+    }
+
+private:
+    const CollectionService &m_collections;
+    const VdirIoScheduler &m_vdirIo;
+    // Leaf cache mutex: must not call out while held.
+    mutable QHash<QString, std::shared_ptr<Repository>> m_repositories;
+    mutable QMutex m_repositoriesMutex;
+};
+
+#endif // ITEMSTORE_H

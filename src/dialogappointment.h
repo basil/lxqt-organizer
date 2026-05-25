@@ -20,12 +20,14 @@
 #ifndef DIALOGAPPOINTMENT_H
 #define DIALOGAPPOINTMENT_H
 
+#include "calendareditordata.h"
+
 #include <QDialog>
-#include <QDate>
-#include <QTime>
-#include <QDebug>
-#include <QMessageBox>
-#include "appointment.h"
+#include <QList>
+#include <QLocale>
+#include <QPair>
+
+#include <memory>
 
 namespace Ui {
 class DialogAppointment;
@@ -36,97 +38,44 @@ class DialogAppointment : public QDialog
     Q_OBJECT
 
 public:
-    explicit DialogAppointment(QWidget *parent = nullptr, QDate *theAppointmentDate=nullptr);
+    enum class Mode {
+        Create,
+        Edit
+    };
 
-    ~DialogAppointment();
+    struct State
+    {
+        EventFields data;
+        QList<QPair<QString, QString>> collectionOptions;
+        int currentCollectionIndex = 0;
+        QLocale locale = QLocale::system();
+        Mode mode = Mode::Create;
+        bool allowCollectionChange = true;
+        bool allowRecurrenceEdit = true;
+        bool allowTimeZoneEdit = true;
+    };
 
-    //Appointment appointment;
+    explicit DialogAppointment(QWidget *parent, const State &state);
+    ~DialogAppointment() override;
 
-    QDate appointmentDate;
-    QTime startTime;
-    QTime endTime;
-    QString category;    
+    EventFields data() const;
 
-    int isAllDay=0; //no
-    bool deleteRequested=false;
-    QString currentTitle=QStringLiteral("");
-
-    QString getTitle();
-    QString getLocation();
-    QString getDescription();
-    QDate getAppointmentDate();
-    QTime getStartTime();
-    QTime getEndTime(); 
-    int getAllDay();
-
-
-    bool getDeleteRequested();
-    void setupComboBoxes();
-
-    //Reminders
-    int hasReminder=0; //no
-    int getHasReminder();
-    int reminderMins=0; //none
-    int getReminderMins();
-
-    //Set externally with setLabelTranslations();
-    QString t_dialog_title;
-    QString t_date_display;
-    QString t_title;
-    QString t_location;
-    QString t_notes;
-    QString t_all_day;
-    QString t_start_time;
-    QString t_end_time;
-
-    QString t_reminder;
-
-    QString t_reminder_5min;
-    QString t_reminder_10min;
-    QString t_reminder_30min;
-    QString t_reminder_1hour;
-    QString t_reminder_1day;
-
-    void setDialogTitleTranslation(QString translation);
-    void setDateDisplayTranslation(QString translation);
-    void setTitleTranslation(QString translation);
-    void setLocationTranslation(QString translation);
-    void setNotesTranslations(QString translation);
-    void setAllDaytranslation(QString translation);
-    void setStartTimeTranslation(QString translation);
-    void setEndTimeTranslation(QString translation);   
-    void setReminderTranslation(QString translation);
-
-    void setLabelTranslations();
-
-    void setReminder5MinTranslation(QString translation);
-    void setReminder10MinTranslation(QString translation);
-    void setReminder30MinTranslation(QString translation);
-    void setReminder1HourTranslation(QString translation);
-    void setReminder1DayTranslation(QString translation);
-
-    void setComboBoxReminderTranslations();
-
-     QLocale locale=QLocale::English;
-     void setLocaleDate(QLocale locale);
-
-private slots:
-
-    void accept();
-    void reject();
-
-    void on_timeEditStartTime_userTimeChanged(const QTime &time);
-
-    void on_timeEditEndTime_userTimeChanged(const QTime &time);
-
-    void on_checkBoxAllDay_stateChanged(int arg1);
-
-    void on_comboBoxReminder_currentIndexChanged(int index);
-
-    void on_checkBoxReminder_stateChanged(int arg1);
+protected:
+    void accept() override;
 
 private:
-    Ui::DialogAppointment *ui;
+    void setupUi(const State &state);
+    void setCollectionOptions(const QList<QPair<QString, QString>> &collections,
+                              int currentIndex);
+    void setData(const EventFields &data);
+    void updateAllDayState();
+    void browseAttachment();
+
+    Mode m_mode = Mode::Create;
+    bool m_allowCollectionChange = true;
+    bool m_allowRecurrenceEdit = true;
+    bool m_allowTimeZoneEdit = true;
+    std::unique_ptr<Ui::DialogAppointment> ui;
 };
 
 #endif // DIALOGAPPOINTMENT_H

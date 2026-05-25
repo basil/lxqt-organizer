@@ -22,31 +22,32 @@ public:
     int playAudio=1;
     int isPlayAudio();
 
-    int darkCalendar=0;
-    int isDarkCalendar();
+    int defaultEarlyWarningDays=1;
+    int getDefaultEarlyWarningDays();
 
-    int lineSpacing =0;
-    int getLineSpacing();
+    QList<int> defaultAlarmMinutes;
+    QList<int> getDefaultAlarmMinutes();
+
+    bool keepRunningInTray = false;
+    bool isKeepRunningInTrayEnabled() const;
+
+    int getDayViewTimeStart() const;
+    int getDayViewTimeFinish() const;
 
     QString t_title=QStringLiteral("Preferences");
-    QString t_font_size=QStringLiteral("Font Size ");
+    QString t_font_size=QStringLiteral("Calendar font size:");
 
-    QString t_play_audio=QStringLiteral("Play Audio");
-    QString t_dark_calendar=QStringLiteral("Dark Calendar");
-    QString t_line_spacing=QStringLiteral("Line Spacing");
-
+    QString t_play_audio=QStringLiteral("Play reminder sounds");
 
 
     void SetLableDescriptions();
 
-private slots:
+private Q_SLOTS:
     void on_spinBoxApplicationFont_valueChanged(int arg1);
 
     void on_checkBoxPlayAudio_stateChanged(int arg1);  
 
-    void on_checkBoxLineSpacing_stateChanged(int arg1);   
-
-    void on_checkBoxDarkCalendar_stateChanged(int arg1);
+    void on_spinBoxDefaultEarlyWarning_valueChanged(int arg1);
 
 private:
     Ui::DialogPreferences *ui;

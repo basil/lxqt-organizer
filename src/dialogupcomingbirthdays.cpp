@@ -19,56 +19,40 @@
 #include "dialogupcomingbirthdays.h"
 #include "ui_dialogupcomingbirthdays.h"
 
-#include <utility>
+#include "printoutput.h"
 
+#include <QIcon>
 
 DialogUpcomingBirthdays::DialogUpcomingBirthdays(QWidget *parent,
-                                                 QList<Contact> *contactList):
+                                                 QList<ContactSnapshot> *contactList):
     QDialog(parent),
     ui(new Ui::DialogUpcomingBirthdays)
 {
     ui->setupUi(this);
     setWindowTitle(t_title);
-    dialogContactList=*contactList;
+    if (contactList) {
+        dialogContactList=*contactList;
+    }
 
-   birthdayList =QList<QString>();
-
-   QDate currentDate =QDate::currentDate();
-
-   for (const Contact &c : std::as_const(dialogContactList))  //use contacts!!
-   {
-       //qDebug()<<"Contact:"<<c.m_lastname;
-       QDate bornDate = QDate::fromString(c.m_birthdate);
-
-       if (!bornDate.isNull())
-       {
-       QDate bdayDate=QDate(currentDate.year(),bornDate.month(),bornDate.day());
-
-       QDate d1 =bdayDate.addDays(1); //can change year
-       QDate d2 =bdayDate.addDays(2);
-       QDate d3 =bdayDate.addDays(3);
-       QDate d4 =bdayDate.addDays(4);
-       QDate d5 =bdayDate.addDays(5);
-       QDate d6 =bdayDate.addDays(6);
-       QDate d7 =bdayDate.addDays(7);
-
-       if ((d1<=currentDate.addDays(7))
-               ||(d2<=currentDate.addDays(7))
-               ||(d3<=currentDate.addDays(7))
-               ||(d4<=currentDate.addDays(7))
-               ||(d5<=currentDate.addDays(7))
-               ||(d6<=currentDate.addDays(7))
-               ||(d7<=currentDate.addDays(7))
-               )
-       {
-           QString str=c.m_firstname+QLatin1Char(' ')+c.m_lastname;
-           str.append(QStringLiteral(" (")+bdayDate.toString()+QStringLiteral(")"));
-           birthdayList.append(str);
-       }
-      }
-   }
-    birthdayListModel = new BirthdayListModel(birthdayList);
+    birthdayList = ReportBuilder::upcomingBirthdayRows(dialogContactList, QDate::currentDate(), QLocale::system());
+    birthdayListModel = new BirthdayListModel(birthdayList, this);
     ui->listViewBirthdays->setModel(birthdayListModel);
+    ui->pushButtonPrint->setIcon(QIcon::fromTheme(QStringLiteral("document-print")));
+    ui->pushButtonPrint->setText(tr("Print..."));
+    ui->pushButtonPrint->setEnabled(!birthdayList.isEmpty());
+    ui->pushButtonExportPdf->setIcon(QIcon::fromTheme(QStringLiteral("document-save-as")));
+    ui->pushButtonExportPdf->setEnabled(!birthdayList.isEmpty());
+    ui->pushButtonPrintPreview->setIcon(QIcon::fromTheme(QStringLiteral("document-print-preview")));
+    ui->pushButtonPrintPreview->setEnabled(!birthdayList.isEmpty());
+    connect(ui->pushButtonExportPdf, &QPushButton::clicked, this, [this] {
+        printListing(PrintDialog::OutputMode::SavePdf);
+    });
+    connect(ui->pushButtonPrint, &QPushButton::clicked, this, [this] {
+        printListing(PrintDialog::OutputMode::Print);
+    });
+    connect(ui->pushButtonPrintPreview, &QPushButton::clicked, this, [this] {
+        printListing(PrintDialog::OutputMode::Preview);
+    });
 }
 
 DialogUpcomingBirthdays::~DialogUpcomingBirthdays()
@@ -80,4 +64,14 @@ void DialogUpcomingBirthdays::setTitleTranslation(QString translation)
 {
     t_title=translation;
     setWindowTitle(t_title);
+}
+
+PrintListingRequest DialogUpcomingBirthdays::printRequest() const
+{
+    return ReportBuilder::birthdaysPrintRequest(birthdayList, QLocale::system(), windowTitle(), tr("Birthday"));
+}
+
+void DialogUpcomingBirthdays::printListing(PrintDialog::OutputMode defaultOutputMode)
+{
+    PrintOutput::runListing(this, printRequest(), defaultOutputMode, tr("Print Birthdays"));
 }

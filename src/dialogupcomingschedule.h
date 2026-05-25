@@ -19,47 +19,62 @@
 #ifndef DIALOGUPCOMINGSCHEDULE_H
 #define DIALOGUPCOMINGSCHEDULE_H
 
-#include <QDialog>
 #include <QDate>
-#include <QDebug>
-#include <QMessageBox>
+#include <QDialog>
+#include <QList>
 #include <QLocale>
+#include <QString>
 
-#include "appointment.h"
-#include "schedulelistmodel.h"
-#include "dbmanager.h"
+#include "appointmentreader.h"
+#include "collectionservice.h"
+#include "printdialog.h"
+#include "reportbuilder.h"
+#include "taskservice.h"
 
 namespace Ui {
 class DialogUpcomingSchedule;
 }
+
+class QTreeWidgetItem;
 
 class DialogUpcomingSchedule : public QDialog
 {
     Q_OBJECT
 
 public:
-    //explicit DialogUpcomingSchedule(QWidget *parent = nullptr);
-
-
-    explicit DialogUpcomingSchedule(QWidget *parent = nullptr,
-                                  DbManager *theDbm=nullptr);
-     QList<Appointment> getSortedDayList(QDate theDate);
-    static bool compare(const Appointment& first, const Appointment& second);
+    explicit DialogUpcomingSchedule(QWidget *parent,
+                                    const AppointmentReader &appointmentReader,
+                                    const TaskService &taskService,
+                                    const CollectionService &collections);
     ~DialogUpcomingSchedule();
-
-    QString t_title=QStringLiteral("Upcoming Schedule (Next Seven Days)");
-    QString t_label_upcoming_schedule=QStringLiteral("Upcoming Schedule For Date");
 
     void setTitleTranslation(QString translation);
     void setLabelUpcomingScheduleTranslation(QString translation);
 
-    QLocale locale=QLocale::English;
+    QLocale locale = QLocale::English;
     void setLocale(QLocale locale);
 
 private:
+    using ListingRange = ReportBuilder::ScheduleRange;
+    using ListingWindow = ReportBuilder::ScheduleWindow;
+    using ListingEntry = ReportBuilder::ScheduleEntry;
+
+    void setupControls();
+    ListingRange selectedRange() const;
+    ListingWindow listingWindow() const;
+    void refreshListing();
+    void addEntryToTree(const ListingEntry &entry);
+    QString listingTitle(const ListingWindow &window) const;
+    PrintListingRequest printRequest() const;
+    void printListing(PrintDialog::OutputMode defaultOutputMode = PrintDialog::OutputMode::Print);
+
     Ui::DialogUpcomingSchedule *ui;
-    QList<Appointment> appointmentList;
-    ScheduleListModel *scheduleListModel;
+    const AppointmentReader &m_appointmentReader;
+    const TaskService &m_taskService;
+    const CollectionService &m_collections;
+    QList<ListingEntry> currentEntries;
+    QString t_title = QStringLiteral("Upcoming Schedule");
+    QString t_label_upcoming_schedule = QStringLiteral("Upcoming Schedule");
 };
 
 #endif // DIALOGUPCOMINGSCHEDULE_H

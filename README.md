@@ -35,6 +35,7 @@ Additional build dependencies are CMake, [lxqt-build-tools](https://github.com/l
   - [ ] Vdir address book storage
   - [ ] iCalendar .ics parsing/serialization
   - [ ] Atomic writes, etags, and locking
+  - [ ] Vdir etag and item-state cache review after per-vdir scheduling
   - [ ] Read-only calendars
   - [ ] Unavailable collections
   - [ ] Move between calendars
@@ -51,6 +52,8 @@ Additional build dependencies are CMake, [lxqt-build-tools](https://github.com/l
   - [ ] Per-calendar visibility
   - [ ] Per-calendar ignore alarms
   - [ ] Automatic refresh (QFileSystemWatcher)
+  - [ ] Per-vdir cache invalidation for storage refreshes
+  - [ ] Dedicated vdir change monitor for filesystem watcher handling
   - [ ] Manual refresh
 - [ ] User interface
   - [ ] Toolbar

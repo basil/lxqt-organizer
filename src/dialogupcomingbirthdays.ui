@@ -11,25 +11,86 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Upcoming Birthdays</string>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
-   <item row="0" column="0">
-    <widget class="QListView" name="listViewBirthdays"/>
+  <property name="sizeGripEnabled">
+   <bool>true</bool>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QLabel" name="labelBirthdays">
+     <property name="text">
+      <string>Upcoming &amp;birthdays</string>
+     </property>
+     <property name="buddy">
+      <cstring>listViewBirthdays</cstring>
+     </property>
+    </widget>
    </item>
-   <item row="1" column="0">
+   <item>
+    <widget class="QListView" name="listViewBirthdays">
+     <property name="alternatingRowColors">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="actionsLayout">
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+     </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButtonExportPdf">
+       <property name="text">
+        <string>Export PDF...</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButtonPrintPreview">
+       <property name="text">
+        <string>Print Preview...</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButtonPrint">
+       <property name="text">
+        <string>Print</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
     <widget class="QDialogButtonBox" name="buttonBox">
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
      </property>
      <property name="standardButtons">
-      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+      <set>QDialogButtonBox::Close</set>
      </property>
     </widget>
    </item>
   </layout>
  </widget>
  <resources/>
+ <tabstops>
+  <tabstop>listViewBirthdays</tabstop>
+  <tabstop>pushButtonExportPdf</tabstop>
+  <tabstop>pushButtonPrintPreview</tabstop>
+  <tabstop>pushButtonPrint</tabstop>
+ </tabstops>
  <connections>
   <connection>
    <sender>buttonBox</sender>

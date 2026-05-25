@@ -6,71 +6,191 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>473</width>
-    <height>234</height>
+    <width>560</width>
+    <height>480</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Preferences</string>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
-   <item row="0" column="0">
-    <layout class="QVBoxLayout" name="verticalLayout">
-     <item>
-      <layout class="QHBoxLayout" name="horizontalLayout">
-       <item>
-        <widget class="QLabel" name="labelFontSize">
-         <property name="text">
-          <string>Font Size:</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QSpinBox" name="spinBoxApplicationFont"/>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_2">
-       <item>
-        <widget class="QCheckBox" name="checkBoxPlayAudio">
-         <property name="text">
-          <string>Play Audio</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="checkBoxDarkCalendar">
-         <property name="text">
-          <string>Dark Calendar </string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="checkBoxLineSpacing">
-         <property name="text">
-          <string>Line Spacing</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </item>
-    </layout>
+  <property name="sizeGripEnabled">
+   <bool>true</bool>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBoxDisplay">
+     <property name="title">
+      <string>Display</string>
+     </property>
+     <layout class="QFormLayout" name="formLayoutDisplay">
+      <property name="fieldGrowthPolicy">
+       <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelFontSize">
+        <property name="text">
+         <string>&amp;Calendar font size:</string>
+        </property>
+        <property name="buddy">
+         <cstring>spinBoxApplicationFont</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="spinBoxApplicationFont">
+        <property name="suffix">
+         <string> px</string>
+        </property>
+        <property name="minimum">
+         <number>8</number>
+        </property>
+        <property name="maximum">
+         <number>38</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelDayViewStart">
+        <property name="text">
+         <string>Day view &amp;starts:</string>
+        </property>
+        <property name="buddy">
+         <cstring>timeEditDayViewStart</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QTimeEdit" name="timeEditDayViewStart">
+        <property name="displayFormat">
+         <string>h:00 AP</string>
+        </property>
+        <property name="currentSection">
+         <enum>QDateTimeEdit::HourSection</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="labelDayViewFinish">
+        <property name="text">
+         <string>Day view &amp;ends:</string>
+        </property>
+        <property name="buddy">
+         <cstring>timeEditDayViewFinish</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QTimeEdit" name="timeEditDayViewFinish">
+        <property name="displayFormat">
+         <string>h:00 AP</string>
+        </property>
+        <property name="currentSection">
+         <enum>QDateTimeEdit::HourSection</enum>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
    </item>
-   <item row="1" column="0">
+   <item>
+    <widget class="QGroupBox" name="groupBoxBehavior">
+     <property name="title">
+      <string>Behavior</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayoutBehavior">
+      <item>
+       <widget class="QCheckBox" name="checkBoxKeepRunningInTray">
+        <property name="text">
+         <string>Keep running in system tray when windows are closed</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBoxReminders">
+     <property name="title">
+      <string>Alerts</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayoutReminders">
+      <item>
+       <widget class="QCheckBox" name="checkBoxPlayAudio">
+        <property name="text">
+         <string>Play alert sounds</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QFormLayout" name="formLayoutReminders">
+        <property name="fieldGrowthPolicy">
+         <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+        </property>
+        <item row="0" column="0">
+         <widget class="QLabel" name="labelDefaultEarlyWarning">
+          <property name="text">
+           <string>Default &amp;early warning:</string>
+          </property>
+          <property name="buddy">
+           <cstring>spinBoxDefaultEarlyWarning</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QSpinBox" name="spinBoxDefaultEarlyWarning">
+          <property name="suffix">
+           <string> days before</string>
+          </property>
+          <property name="minimum">
+           <number>0</number>
+          </property>
+          <property name="maximum">
+           <number>15</number>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0" colspan="2">
+         <widget class="QLabel" name="labelDefaultAlarms">
+          <property name="text">
+           <string>Default appointment &amp;alarms:</string>
+          </property>
+          <property name="buddy">
+           <cstring>alarmRulerDefault</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0" colspan="2">
+         <widget class="QLabel" name="labelDefaultAlarmsHelp">
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+          <property name="text">
+           <string>Applied to new appointments. Drag from the well at the right of the scale to add an alarm; drag an alarm away to remove it.</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0" colspan="2">
+         <widget class="AlarmRulerWidget" name="alarmRulerDefault"/>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>12</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
     <widget class="QDialogButtonBox" name="buttonBox">
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
@@ -82,7 +202,23 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>AlarmRulerWidget</class>
+   <extends>QWidget</extends>
+   <header>incidenceeditorwidgets.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
+  <tabstops>
+  <tabstop>spinBoxApplicationFont</tabstop>
+  <tabstop>timeEditDayViewStart</tabstop>
+  <tabstop>timeEditDayViewFinish</tabstop>
+  <tabstop>checkBoxKeepRunningInTray</tabstop>
+  <tabstop>checkBoxPlayAudio</tabstop>
+  <tabstop>spinBoxDefaultEarlyWarning</tabstop>
+  <tabstop>alarmRulerDefault</tabstop>
+ </tabstops>
  <connections>
   <connection>
    <sender>buttonBox</sender>

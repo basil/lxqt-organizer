@@ -21,21 +21,33 @@
 
 #include <QAbstractTableModel>
 
-#include "contact.h"
+#include "contactsnapshot.h"
 #include <QColor>
 #include <QList>
 #include <QDate>
 #include <QDebug>
 
+#include <functional>
+
+struct ContactListRow
+{
+    ContactDisplaySnapshot display;
+    ContactSnapshot edit;
+};
+
 class ContactModel : public QAbstractTableModel
 {
 public:
+    using CollectionSummaryProvider = std::function<CollectionSummary(const QString &)>;
+
     ContactModel(QObject* parent = nullptr);
-    ContactModel(const QList<Contact>& contactList,
+    ContactModel(const QList<ContactSnapshot> &contactList,
                  QObject *parent = nullptr);
 
-    void AddContact(const Contact &contact);
-    Contact getContact(int index);
+    void setCollectionSummaryProvider(CollectionSummaryProvider provider);
+    void addContactSnapshot(const ContactSnapshot &contact);
+    void setContactSnapshots(const QList<ContactSnapshot> &contacts);
+    ContactSnapshot getContactSnapshot(int index) const;
     void clearAllContacts();
     void removeContact(int idx);
 
@@ -93,7 +105,10 @@ public:
 
 
 private:
-    QList<Contact> modelContactList;
+    CollectionSummary collectionSummary(const QString &collectionId) const;
+
+    QList<ContactListRow> modelContactList;
+    CollectionSummaryProvider m_collectionSummaryProvider;
 
 
 };

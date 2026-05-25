@@ -19,315 +19,160 @@
 #include "dialogappointment.h"
 #include "ui_dialogappointment.h"
 
+#include <algorithm>
 
-DialogAppointment::DialogAppointment(QWidget *parent, QDate *theAppointmentDate):
-    QDialog(parent),
-    ui(new Ui::DialogAppointment)
+#include <QComboBox>
+#include <QDateEdit>
+#include <QFileDialog>
+#include <QLineEdit>
+#include <QMessageBox>
+#include <QSignalBlocker>
+#include <QSpinBox>
+#include <QTextEdit>
+#include <QTimeEdit>
+#include <QToolButton>
+#include <QUrl>
+
+namespace {
+
+QList<int> normalizedAlarmMinutes(const QList<int> &alarmMinutes)
 {
-    ui->setupUi(this);
-    //New appointment
-
-    this->appointmentDate=*theAppointmentDate;
-    //ui->labelDateValue->setText(this->appointmentDate.toString());
-
-    QString date =locale.toString(appointmentDate,QLocale::LongFormat);
-    ui->labelDateValue->setText(date);
-    setLabelTranslations();
-
-    QTime timeNow =QTime::currentTime();
-    this->startTime=timeNow;
-    this->endTime=timeNow;
-    ui->timeEditStartTime->setTime(timeNow);
-    ui->timeEditEndTime->setTime(timeNow);
-    ui->checkBoxReminder->setText(QStringLiteral("Reminder"));
-
-    //setupComboBoxes();
-
-    ui->checkBoxReminder->setCheckState(Qt::Unchecked);
-    ui->comboBoxReminder->setEnabled(false);
+    QList<int> normalized;
+    for (int minute : alarmMinutes) {
+        if (minute < 0) {
+            continue;
+        }
+        if (!normalized.contains(minute)) {
+            normalized.append(minute);
+        }
+    }
+    std::sort(normalized.begin(), normalized.end());
+    return normalized;
 }
 
+} // namespace
 
-DialogAppointment::~DialogAppointment()
+DialogAppointment::DialogAppointment(QWidget *parent, const State &state)
+    : QDialog(parent)
+    , m_mode(state.mode)
+    , m_allowCollectionChange(state.allowCollectionChange)
+    , m_allowRecurrenceEdit(state.allowRecurrenceEdit)
+    , m_allowTimeZoneEdit(state.allowTimeZoneEdit)
+    , ui(std::make_unique<Ui::DialogAppointment>())
 {
-    delete ui;
+    setupUi(state);
+    setCollectionOptions(state.collectionOptions,
+                         state.currentCollectionIndex);
+    setData(state.data);
 }
 
+DialogAppointment::~DialogAppointment() = default;
 
-QString DialogAppointment::getTitle()
+EventFields DialogAppointment::data() const
 {
-    //currentTitle=ui->lineEditTitle->text();
-    return ui->lineEditTitle->text();
+    EventFields value;
+    value.title = ui->lineEditTitle->text().trimmed();
+    value.location = ui->lineEditLocation->text().trimmed();
+    value.description = ui->textEditNotes->toPlainText();
+    value.url = ui->lineEditUrl->text().trimmed();
+    value.attachmentUri = ui->lineEditAttachment->text().trimmed();
+    value.timeZoneId = ui->comboTimeZone->timeZoneId();
+    value.collectionId = ui->comboCollection->currentData().toString();
+    value.date = ui->dateEditDate->date();
+    value.startTime = ui->timeEditStart->time();
+    value.endTime = ui->timeEditEnd->time();
+    value.allDay = ui->checkBoxAllDay->isChecked();
+    value.alarmMinutes = ui->alarmRuler->alarmMinutes();
+    value.alarmMinutes = normalizedAlarmMinutes(value.alarmMinutes);
+    value.earlyWarningDays = ui->spinBoxEarlyWarning->value();
+    value.priority = ui->comboPriority->priority();
+    value.completed = ui->checkBoxDone->isChecked();
+    value.highlightMode = ui->comboHighlight->mode();
+    value.recurrenceRule = ui->recurrenceEditor->rule();
+    return value;
 }
 
-QString DialogAppointment::getLocation()
+void DialogAppointment::setCollectionOptions(const QList<QPair<QString, QString>> &collections,
+                                             int currentIndex)
 {
-    return ui->lineEditLocation->text();
-}
-
-QString DialogAppointment::getDescription()
-{
-    return ui->textEditDescription->toPlainText();
-}
-
-QDate DialogAppointment::getAppointmentDate()
-{
-    return this->appointmentDate;
-}
-
-QTime DialogAppointment::getStartTime()
-{
-     return this->startTime;
-}
-
-QTime DialogAppointment::getEndTime()
-{
-    return this->endTime;
-}
-
-int DialogAppointment::getAllDay()
-{
-    return isAllDay;
-}
-
-
-
-
-bool DialogAppointment::getDeleteRequested()
-{
-    return this->deleteRequested;
-}
-
-void DialogAppointment::setupComboBoxes()
-{
-
-    //Set up Reminder ComboBox
-    ui->comboBoxReminder->addItem(t_reminder_5min);
-    ui->comboBoxReminder->addItem(t_reminder_10min);
-    ui->comboBoxReminder->addItem(t_reminder_30min);
-    ui->comboBoxReminder->addItem(t_reminder_1hour);
-    ui->comboBoxReminder->addItem(t_reminder_1day);
-
-}
-
-void DialogAppointment::setComboBoxReminderTranslations()
-{    
-    //Set up Reminder ComboBox
-    ui->comboBoxReminder->addItem(t_reminder_5min);
-    ui->comboBoxReminder->addItem(t_reminder_10min);
-    ui->comboBoxReminder->addItem(t_reminder_30min);
-    ui->comboBoxReminder->addItem(t_reminder_1hour);
-    ui->comboBoxReminder->addItem(t_reminder_1day);
-}
-
-
-int DialogAppointment::getReminderMins()
-{
-    return this->reminderMins;
-}
-
-void DialogAppointment::setDialogTitleTranslation(QString translation)
-{
-    t_dialog_title=translation;
-}
-
-void DialogAppointment::setDateDisplayTranslation(QString translation)
-{
-    t_date_display=translation;
-}
-
-void DialogAppointment::setTitleTranslation(QString translation)
-{
-    t_title=translation;
-}
-
-void DialogAppointment::setLocationTranslation(QString translation)
-{
-    t_location=translation;
-}
-
-void DialogAppointment::setNotesTranslations(QString translation)
-{
-    t_notes=translation;
-}
-
-void DialogAppointment::setAllDaytranslation(QString translation)
-{
-    t_all_day=translation;
-}
-
-void DialogAppointment::setStartTimeTranslation(QString translation)
-{
-    t_start_time=translation;
-}
-
-void DialogAppointment::setEndTimeTranslation(QString translation)
-{
-    t_end_time=translation;
-}
-
-
-void DialogAppointment::setReminderTranslation(QString translation)
-{
-    t_reminder=translation;
-}
-
-void DialogAppointment::setReminder5MinTranslation(QString translation)
-{
-    t_reminder_5min=translation;
-}
-
-void DialogAppointment::setReminder10MinTranslation(QString translation)
-{
-    t_reminder_10min=translation;
-}
-
-void DialogAppointment::setReminder30MinTranslation(QString translation)
-{
-    t_reminder_30min=translation;
-}
-
-void DialogAppointment::setReminder1HourTranslation(QString translation)
-{
-    t_reminder_1hour=translation;
-}
-
-void DialogAppointment::setReminder1DayTranslation(QString translation)
-{
-    t_reminder_1day=translation;
-}
-
-
-void DialogAppointment::setLabelTranslations()
-{
-    setWindowTitle(t_dialog_title);
-    ui->labelDate->setText(t_date_display);
-    ui->labelTitle->setText(t_title);
-    ui->labelLocation->setText(t_location);
-    ui->labelDescription->setText(t_notes);
-    ui->checkBoxAllDay->setText(t_all_day);
-    ui->labelStarts->setText(t_start_time);
-    ui->labelEndTime->setText(t_end_time);   
-    ui->checkBoxReminder->setText(t_reminder);
-}
-
-
-
-void DialogAppointment::setLocaleDate(QLocale locale)
-{
-    this->locale=locale;
-    QString date =locale.toString(appointmentDate,QLocale::LongFormat);
-    ui->labelDateValue->setText(date);
-}
-
-
-int DialogAppointment::getHasReminder()
-{
-    return this->hasReminder;
+    const QSignalBlocker blocker(ui->comboCollection);
+    ui->comboCollection->clear();
+    for (const QPair<QString, QString> &collection : collections) {
+        ui->comboCollection->addItem(collection.first, collection.second);
+    }
+    if (currentIndex >= 0 && currentIndex < ui->comboCollection->count()) {
+        ui->comboCollection->setCurrentIndex(currentIndex);
+    }
+    ui->comboCollection->setEnabled(m_allowCollectionChange && ui->comboCollection->count() > 1);
 }
 
 void DialogAppointment::accept()
 {
-
-    //qDebug("ok button pressed");
-
-
-    if (this->getTitle().isEmpty() || this->getLocation().isEmpty())
-    {
-        QMessageBox::information(this, QStringLiteral("Empty Details"),
-                                 QStringLiteral("Must enter a title and location"));
+    const EventFields value = data();
+    const QString error = value.validationError();
+    if (!error.isEmpty()) {
+        QMessageBox::information(this, tr("Empty Details"), error);
         return;
     }
-    else {
-        //ui->buttonBox->setEnabled(true);
-        QDialog::accept();
-    }
+    QDialog::accept();
 }
 
-void DialogAppointment::reject()
+void DialogAppointment::setupUi(const State &state)
 {
-    //keep all the old vararialbes
+    ui->setupUi(this);
+    setWindowTitle(m_mode == Mode::Edit ? tr("Edit Appointment") : tr("Appointment"));
+    ui->dateEditDate->setLocale(state.locale);
+    ui->recurrenceEditor->setWeekStart(static_cast<int>(state.locale.firstDayOfWeek()));
 
-    //qDebug("rejecting ... Cancel button pressed");
-
-    QDialog::reject();
+    connect(ui->checkBoxAllDay, &QCheckBox::toggled, this, &DialogAppointment::updateAllDayState);
+    connect(ui->dateEditDate, &QDateEdit::dateChanged, ui->recurrenceEditor, &RecurrenceEditor::setAnchorDate);
+    connect(ui->toolButtonAttachment, &QToolButton::clicked, this, &DialogAppointment::browseAttachment);
 }
 
-
-void DialogAppointment::on_timeEditStartTime_userTimeChanged(const QTime &time)
+void DialogAppointment::setData(const EventFields &data)
 {
-    this->startTime=time;
-    //ui->timeEditEndTime->setTime(time);
+    ui->lineEditTitle->setText(data.title);
+    ui->lineEditLocation->setText(data.location);
+    ui->textEditNotes->setText(data.description);
+    ui->lineEditUrl->setText(data.url);
+    ui->lineEditAttachment->setText(data.attachmentUri);
+    ui->comboHighlight->setMode(data.highlightMode);
+    ui->spinBoxEarlyWarning->setValue(data.earlyWarningDays);
+    ui->comboPriority->setPriority(data.priority);
+    ui->checkBoxDone->setChecked(data.completed);
+    ui->dateEditDate->setDate(data.date.isValid() ? data.date : QDate::currentDate());
+    ui->recurrenceEditor->setAnchorDate(ui->dateEditDate->date());
+    ui->timeEditStart->setTime(data.startTime.isValid() ? data.startTime : QTime::currentTime());
+    ui->timeEditEnd->setTime(data.endTime.isValid() ? data.endTime : ui->timeEditStart->time());
+    ui->checkBoxAllDay->setChecked(data.allDay);
+    ui->comboTimeZone->setTimeZoneId(data.timeZoneId);
+    ui->comboTimeZone->setEnabled(m_allowTimeZoneEdit);
+    ui->labelTimeZone->setEnabled(m_allowTimeZoneEdit);
+    ui->alarmRuler->setAlarmMinutes(normalizedAlarmMinutes(data.alarmMinutes));
+
+    const int collectionIndex = ui->comboCollection->findData(data.collectionId);
+    if (collectionIndex >= 0) {
+        ui->comboCollection->setCurrentIndex(collectionIndex);
+    }
+
+    ui->recurrenceEditor->setRule(data.recurrenceRule);
+    ui->recurrenceEditor->setEnabled(m_allowRecurrenceEdit);
+    updateAllDayState();
 }
 
-void DialogAppointment::on_timeEditEndTime_userTimeChanged(const QTime &time)
+void DialogAppointment::updateAllDayState()
 {
-    this->endTime=time;
+    const bool timed = !ui->checkBoxAllDay->isChecked();
+    ui->timeEditStart->setEnabled(timed);
+    ui->timeEditEnd->setEnabled(timed);
+    ui->labelStartTime->setEnabled(timed);
+    ui->labelEndTime->setEnabled(timed);
 }
 
-
-
-void DialogAppointment::on_checkBoxAllDay_stateChanged(int arg1)
+void DialogAppointment::browseAttachment()
 {
-    if (arg1==Qt::Unchecked)
-    {
-        isAllDay=0;
-        ui->timeEditStartTime->setEnabled(true);
-        ui->timeEditEndTime->setEnabled(true);
-        ui->labelStarts->setEnabled(true);
-        ui->labelEndTime->setEnabled(true);
-
-    }
-    else if (arg1==Qt::Checked) {
-        isAllDay=1;
-        ui->timeEditStartTime->setEnabled(false);
-        ui->timeEditEndTime->setEnabled(false);
-        ui->labelStarts->setEnabled(false);
-        ui->labelEndTime->setEnabled(false);
-    }
-}
-
-
-void DialogAppointment::on_comboBoxReminder_currentIndexChanged(int index)
-{
-    if(index==0){
-       reminderMins=5;
-
-    }
-    else if(index==1){
-       reminderMins=10;
-
-    }
-    else if(index==2){
-        reminderMins=30;
-
-    }
-    else if(index==3){
-        reminderMins=60;
-
-    }
-    else if(index==4){
-        reminderMins=1440; //minutes in a day i.e. 1 day = (24 hours/day) × (60 minutes/hour) = 1440
-
-    }
-}
-
-void DialogAppointment::on_checkBoxReminder_stateChanged(int arg1)
-{
-    if (arg1==Qt::Unchecked)
-    {
-        hasReminder=0;
-        reminderMins=0;
-
-        ui->comboBoxReminder->setEnabled(false);
-
-
-    }
-    else if (arg1==Qt::Checked) {
-        hasReminder=1;
-        reminderMins=5;
-
-        ui->comboBoxReminder->setEnabled(true);
-
+    const QString fileName = QFileDialog::getOpenFileName(this, tr("Select Attachment"));
+    if (!fileName.isEmpty()) {
+        ui->lineEditAttachment->setText(QUrl::fromLocalFile(fileName).toString());
     }
 }

@@ -18,270 +18,174 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include <QMainWindow>
-#include <QMessageBox>
-#include <QTextEdit>
-#include <QDebug>
+#include <QByteArray>
 #include <QDate>
-#include <QTimer>
-#include <QLabel>
-#include <QtWidgets>
-#include <QKeyEvent>
-#include <QDesktopServices>
-#include <QUrl>
-#include <QFile>
-#include <QFileDialog>
-#include <QXmlStreamWriter>
-#include <QDomDocument>
-#include <QTableWidgetItem>
-
-#include <QSoundEffect>
+#include <QDateTime>
+#include <QHash>
+#include <QFutureWatcher>
+#include <QList>
 #include <QLocale>
+#include <QMainWindow>
+#include <QPair>
+#include <QPointer>
+#include <QSet>
+#include <QString>
+#include <QTime>
 
-#include "appointment.h"
-#include "contact.h"
+#include <memory>
+
+#include "calendarsnapshot.h"
+#include "appointmentservice.h"
+#include "collectionpicker.h"
+#include "collectiontypes.h"
+#include "contactsnapshot.h"
 #include "holiday.h"
-
-#include "dbmanager.h"
-
-#include "dialogappointment.h"
-#include "dialogappointmentupdate.h"
-#include "dialogcontact.h"
-#include "contactmodel.h"
-#include "proxymodelcontacts.h"
-#include "dialogupcomingschedule.h"
-#include "dialogupcomingbirthdays.h"
-#include "dialogrepeatappointment.h"
-#include "daylistmodel.h"
-#include "dialogpreferences.h"
+#include "printdialog.h"
 #include "preferences.h"
+#include "storageoperationresult.h"
 
 
 namespace Ui {
 class MainWindow;
 }
 
+class ContactModel;
+class AppointmentReader;
+class AppointmentService;
+class CollectionCatalog;
+class CollectionService;
+class ContactService;
+class DialogContact;
+class OrganizerApplicationContext;
+class QLabel;
+class QCloseEvent;
+class QKeyEvent;
+class QSortFilterProxyModel;
+class QStandardItemModel;
+class QTimer;
+class CalendarController;
+class ContactController;
+class ProxyModelContacts;
+class TaskController;
+class TaskService;
+class TaskListModel;
+
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
 
 public:
-    explicit MainWindow(DbManager &dbm, QWidget *parent = nullptr);
+    explicit MainWindow(OrganizerApplicationContext &context, QWidget *parent = nullptr);
     ~MainWindow();
+    OrganizerApplicationContext &applicationContext();
+    const CollectionService &collectionService() const;
+    const AppointmentReader &appointmentReader() const;
+    const AppointmentService &appointmentService() const;
+    const TaskService &taskService() const;
+    const ContactService &contactService() const;
+    void createAppointmentFromTray();
+    void createTaskFromTray();
+    void showUpcomingScheduleFromTray();
+    void showPreferencesFromTray();
 
-    //Database
-    DbManager &dbm;
+protected:
+    void closeEvent(QCloseEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
+private:
+    //Data services
+    OrganizerApplicationContext &m_applicationContext;
+    const CollectionService &m_collectionService;
+    const AppointmentReader &m_appointmentReader;
+    const AppointmentService &m_appointmentService;
+    const TaskService &m_taskService;
+    const ContactService &m_contactService;
+    std::unique_ptr<CalendarController> m_calendarController;
+    std::unique_ptr<TaskController> m_taskController;
+    std::unique_ptr<ContactController> m_contactController;
+
+public:
     //Timers
-    QTimer *timer;
-
-    //Audio
-    QSoundEffect *soundEffect;
-
-    //Reminders
-    void checkForReminders();
-
-
+    QTimer *midnightTimer;
 
     //Preferences default
 
     int playAudio=0;   
-    int darkCalendar=0;
-    void setDarkCalendar(int darkCalendar);
 
    //QLocale locale=QLocale::English;
    QLocale locale=QLocale::system();
 
-    //Translation strings
-    QString t_title;
-    //Holidays
-    QString t_holiday_christmas;
-    QString t_holiday_boxing;
-    QString t_holiday_new_year;
-    QString t_holiday_easter;
-    QString t_holiday_good_friday;
-    QString t_holiday_easter_monday;
-    QString t_holiday_may_bank;
-    QString t_holiday_spring_bank;
-    QString t_holiday_summer_bank;
-    //File
-    QString t_file;
-    QString t_file_export_appointments;
-    QString t_file_import_appointments;
-    QString t_file_export_contacts;
-    QString t_file_import_contacts;
-    QString t_file_exit;
-    //Edit
-    QString t_edit;
-    QString t_edit_delete_all_appointments;
-    QString t_edit_delete_all_contacts;
-    QString t_edit_preferences;
-    //Appointments
-    QString t_appointments;
-    QString t_appointments_new_appointment;
-    QString t_appointments_generate_repeat_appointments;
-    QString t_appointments_upcoming_schedule;
-    //Calendar
-    QString t_calendar;
-    QString t_calendar_show_holidays;
-    QString t_calendar_show_birthdays;
-    QString t_calendar_next_month;
-    QString t_calendar_previous_month;
-    QString t_calendar_today;
-    QString t_calendar_increase_font;
-    QString t_calendar_decrease_font;
-    QString t_calendar_reset_font;
-
-
-    //Contacts
-    QString t_contacts;
-    QString t_contacts_new_contact;
-    QString t_contacts_upcoming_birthdays;
-    //Help
-    QString t_help;
-    QString t_help_about;
-    QString t_about_text;
-    //Contact tab
-    QString t_contact_tab_first_name;
-    QString t_contact_tab_mid_name;
-    QString t_contact_tab_last_name;
-    QString t_contact_tab_email;
-    QString t_contact_tab_street;
-    QString t_contact_tab_district;
-    QString t_contact_tab_city;
-    QString t_contact_tab_county;
-    QString t_contact_tab_postcode;
-    QString t_contact_tab_country;
-    QString t_contact_tab_telephone;
-    QString t_contact_tab_birthday;
-
-    QString t_contact_tab_quick_full_view;
-    QString t_contact_tab_mailto;
-
-    //Preferences
-    QString t_preferences_title;
-    QString t_preferences_font_size;
-    QString t_preferences_locale;
-    QString t_preferences_play_audio;
-    QString t_preferences_dark_calendar;
-    QString t_preferences_line_spacing;
-
-    //Upcoming dialogs
-    QString t_upcoming_birthdays_title;
-    QString t_upcoming_schedule_title;
-    QString t_label_upcoming_schedule;
-
-    //Appointment dialogs
-    QString t_dialog_appointment_dialog_title;
-    QString t_dialog_appointment_date_display;
-    QString t_dialog_appointment_title;
-    QString t_dialog_appointment_location;
-    QString t_dialog_appointment_notes;
-    QString t_dialog_appointment_all_day;
-    QString t_dialog_appointment_start_time;
-    QString t_dialog_appointment_end_time;    
-    QString t_dialog_appointment_reminder;
-
-    //update appointment
-    QString t_dialog_appointment_update;
-    QString t_dialog_appointment_delete;
-
-    QString t_reminder_5min;
-    QString t_reminder_10min;
-    QString t_reminder_30min;
-    QString t_reminder_1hour;
-    QString t_reminder_1day;
-
-    QString t_reminder_message_on;
-    QString t_reminder_message_starts_at;
-
-    //repeat appointments
-    QString t_dialog_repeat_title;
-    QString t_dialog_repeat_date_message;
-    QString t_dialog_repeat_repeat_every;
-    QString t_dialog_repeat_days;
-    QString t_dialog_repeat_occurrences;
-
-    //Contacts dialog
-
-    QString t_dialog_contact_title;
-    QString t_dialog_contact_first_name;
-    QString t_dialog_contact_mid_name;
-    QString t_dialog_contact_last_name;
-    QString t_dialog_contact_email;
-    QString t_dialog_contact_street;
-    QString t_dialog_contact_district;
-    QString t_dialog_contact_city;
-    QString t_dialog_contact_county;
-    QString t_dialog_contact_postcode;
-    QString t_dialog_contact_country;
-    QString t_dialog_contact_telephone;
-
-    QString t_dialog_contact_born_on;
-    QString t_dialog_contact_birthday_unknown;
-    QString t_dialog_contact_add_to_calendar;
-    QString t_dialog_contact_delete;
-
     int applicationFontSize=14;
-    int newLineSpacing=0;
     Preferences currentPreferences;
     void SetPreferences();
+    void SetAccounts();
 
-    //Appointments
-    QString title=QLatin1String("");
-    QString location=QLatin1String("");
-    QString description=QLatin1String("");
+    QList<AppointmentOccurrence> appointmentList;
+    QList<TaskSnapshot> taskList;
+    struct CalendarReloadPayload
+    {
+        int generation = 0;
+        QList<AppointmentOccurrence> appointmentList;
+        QList<TaskSnapshot> taskList;
+        QList<ReadFailure> readFailures;
+    };
+    struct ContactReloadPayload
+    {
+        int generation = 0;
+        QList<ContactSnapshot> contactList;
+        QList<ReadFailure> readFailures;
+    };
 
-    QDate appointmentDate;
-    QTime appointmentStartTime;
-    QTime appointmentEndTime;
+    void NewAppointment(const QTime &startTime = QTime(), const QTime &endTime = QTime(), bool startRepeating = false);
+    void QuickAddTask(const QString &title);
+    void NewTask();
+    void EditTask(const TaskSnapshot &task);
+    void UpdateAppointment(const AppointmentOccurrence &currentAppointment);
+    void RescheduleAppointment(const AppointmentOccurrence &currentAppointment, const QTime &startTime, const QTime &endTime);
+    void loadAppointments();
+    void loadTasks();
+    void rollForwardTasks();
+    void reloadCalendarData();
+    void refreshCalendarView();
+    CalendarReloadPayload loadCalendarReloadPayload(const QDate &visibleStart,
+                                                    const QDate &visibleEnd,
+                                                    const QDate &today) const;
+    void startCalendarReload();
+    void applyCalendarReloadPayload(const CalendarReloadPayload &payload);
+    ContactReloadPayload loadContactReloadPayload() const;
+    void startContactReload();
+    void applyContactReloadPayload(const ContactReloadPayload &payload);
+    void refreshContactsView();
+    void updateContactDependentViews();
+    void refreshCollectionViews();
+    void scheduleMidnightAdvance();
+    void autoAdvanceToTodayAtMidnight();
 
-    int isAllDay=0;
-    int appointmentId =0;
-    int hasReminder=0;
-    int reminderMinutes=0;
+    void updateTaskModel();
 
-    int isRepeating=0;
-    int repeatDayInterval=0;
-    int repeatNumber=0;
-
-    QList<Appointment> appointmentList;
-
-    void NewAppointment();
-    void UpdateAppointment(int dbID, int selectedRowindex);
-    void GenerateRepeatAppointments();
-    void LoadDatabaseAppointmentsToAppointmentList();
-    void UpdateAppointmentInAppointmentList(Appointment app, int appointmentId);
-    void RemoveAppointmentFromAppointmentList(int appointmentId);
-
-    void ShowAppointmentsOnListView(QDate theSelectedDate);
-
-    //Sorting
-    static bool compare(const Appointment& first, const Appointment& second);
-    QList<Appointment> getSortedDayList(QDate theDate);
+    QList<AppointmentOccurrence> getSortedDayList(QDate theDate);
+    QList<TaskSnapshot> getVisibleTaskSnapshots() const;
 
     //Models
-    DayListModel *dayListModel;
+    TaskListModel *taskListModel;
+    QSortFilterProxyModel *proxyModelTasks;
+    QFutureWatcher<CalendarReloadPayload> *calendarReloadWatcher = nullptr;
+    bool calendarReloadPending = false;
+    int calendarReloadGeneration = 0;
+    QFutureWatcher<ContactReloadPayload> *contactReloadWatcher = nullptr;
+    bool contactReloadPending = false;
+    int contactReloadGeneration = 0;
+    QTimer *collectionFileRefreshTimer = nullptr;
 
     //Selected date
      QDate selectedDate;
      int selectedYear=2000;
      int selectedMonth=1;
-     int selectedDay=1;
-     int firstDay=1;
      QLabel *selectedDateLabel;
-     QLabel *dateInfoLabel;
 
 
-    //Widget Calendar
-    int columnCount=7;
-    int rowCount=6;
-    //int dayArray[6][7];
-    int dayArray[6*7];
-    void UpdateCalendar();
-
-    int prevCellRow=0;
-    int prevCellCol=0;
+    void renderMonthView();
+    void setSelectedCalendarDate(const QDate &date);
 
    void SetApplicationFontSize(int fontsize);
 
@@ -289,71 +193,48 @@ public:
     void decreaseFont();
     void resetFont();
 
-    QAction *increaseFontAction;
-    QAction *decreaseFontAction;
-    QAction *resetFontAction;
-
-    QTableWidgetItem* dayItem;
-    QTableWidgetItem* calendarItem;
-    QTableWidgetItem* holidayItem;
-    QTableWidgetItem* birthdayItem;
-
     //Helper methods
     QDate CalculateEaster(int year);
     void checkForBirthdaysNextSevenDays();
     void checkAppointmentsNextSevenDays();
+    PrintRequest makePrintRequest(const PrintOptions &options);
+    PrintListingRequest makeContactsPrintRequest();
+    void printListingReport(PrintListingRequest request, PrintDialog::OutputMode defaultOutputMode);
+    void printCalendar(PrintDialog::OutputMode defaultOutputMode);
+    void printCurrentView(PrintDialog::OutputMode defaultOutputMode);
 
     //Navigation
     void gotoNextMonth();
     void gotoPreviousMonth();
     void gotoToday();
-
-    //Keyboard navigation actions
-    QAction *gotoNextMonthAction;
-    QAction *gotoPreviousMonthAction;
-    QAction *gotoTodayAction;
+    bool moveSelectedDateBy(int days);
+    bool hasSelectedCalendarItem() const;
+    bool selectAdjacentCalendarItem(int delta);
+    bool editSelectedCalendarItem();
+    bool toggleSelectedCalendarItemCompleted();
+    bool deleteSelectedCalendarItem();
+    void clearSelectedCalendarItem();
+    bool handleCalendarKeyPress(QKeyEvent *event);
 
     QList<Holiday> holidayList;
     void AddHolidaysToHolidayList(int year);
 
-    //Contacts
-    QString contactFirstName =QLatin1String("");
-    QString contactMiddleNames=QLatin1String("");
-    QString contactLastName=QLatin1String("");
-    QString contactEmail=QLatin1String("");
-    QString street=QLatin1String("");
-    QString district=QLatin1String("");
-    QString city=QLatin1String("");
-    QString county=QLatin1String("");
-    QString postcode =QLatin1String("");
-    QString country =QLatin1String("");
-    QString phoneNumber=QLatin1String("");
-
-    QDate birthDate=QDate(); //(0,0,0)
-    int addBirthdayToCalendar =0;
-    int selectedContactDbId=0;
-    Contact selectedContact;
-     int contactId=0;
+    ContactSnapshot selectedContact;
 
     ContactModel *contactModel;
     ProxyModelContacts *proxyModelContacts;
 
-    QAction *newContactAction;
-
-    void LoadDatebaseContactsToContactList();
     void NewContact();
-    void UpdateContact(int dbID);
-    void DisplayContactsOnTableView();
+    void UpdateContact(const ContactSnapshot &currentContact);
+    void updateContactModel();
 
-    //ContactList methods
-    void RemoveContactFromContactList(int contactId);
-
-    QList <Contact> contactList;
+    QList<ContactSnapshot> contactList;
 
     //flags
     bool flagShowBirthdays=true;
     bool flagShowHolidays =true;
     bool flagQuickView=false;
+    bool flagDayListVisible=true;
 
 
     //Export Import
@@ -361,48 +242,111 @@ public:
     void ImportContactsXML();
     void ExportAppointmentsXML();
     void ImportAppointmentsXML();
+    void configureContactDialog(DialogContact &contactDialog,
+                                const QString &title,
+                                const CollectionSelection &collectionSelection) const;
+    QString chooseWritableCollection(CollectionKind kind, const QString &purpose, bool *ok);
+    CollectionSelection writableCollectionSelection(CollectionKind kind,
+                                                    const QString &currentCollectionId = QString(),
+                                                    bool preferSelectedCollection = true) const;
+    void warnReadOnlyCollection(CollectionKind kind);
+    QString storageFailureDetail(StorageStatus status) const;
+    void showReadFailuresStatus(const QList<ReadFailure> &readFailures) const;
+    QString operationFailureMessage(const QString &operation, const QString &item, StorageStatus status) const;
+    QString moveFailureMessage(const QString &item, const MoveOutcome &result) const;
+    QString appointmentSaveFailureMessage(const QString &item, const AppointmentSaveResult &result) const;
+    QString importFailureMessage(const QString &items, int failed, StorageStatus status) const;
+    QString collectionDisplayName(CollectionKind kind, const QString &collectionId) const;
+    CollectionSummary collectionSummary(CollectionKind kind, const QString &collectionId) const;
+    bool collectionForId(CollectionKind kind, const QString &collectionId, Collection *collection) const;
+    void editDiscoveredCollectionMetadata(CollectionKind kind, const QString &collectionId);
+    bool isCalendarCollectionVisible(const QString &collectionId) const;
+    bool isContactCollectionVisible(const QString &collectionId) const;
+    bool editTaskInDialog(TaskSnapshot *task,
+                          const QString &windowTitle,
+                          const QList<QPair<QString, QString>> &collectionOptions,
+                          int currentCollectionIndex,
+                          QString *collectionId);
+    void copyAppointmentToClipboard(const AppointmentOccurrence &appointment, bool cut);
+    void copySelectedAppointmentToClipboard(bool cut);
+    bool pasteAppointmentFromClipboard(const QDate &date, const QTime &startTime = QTime());
+    bool deleteAppointmentWithPrompt(const AppointmentOccurrence &appointment);
+    bool deleteAppointmentAfterCut(const AppointmentOccurrence &appointment);
+    bool setAppointmentCompleted(const AppointmentOccurrence &appointment, bool completed);
+    bool deleteSelectedTaskWithPrompt();
+    void updateCollectionActionState();
+    void updateClipboardActionState();
+    void updateStatusItemCount();
+    void updateStatusSelectedDate();
+    TaskSnapshot selectedTaskSnapshot() const;
+    ContactSnapshot selectedContactFromView(bool *hasSelection) const;
+    ContactSnapshot selectedContactFromView() const;
+    ContactSnapshot selectedContactFromView(const QString &emptySelectionMessage, bool *hasSelection);
+    QString selectedAppointmentStatusText(const AppointmentOccurrence &appointment) const;
+    QString selectedTaskStatusText(const TaskSnapshot &task) const;
+    QString selectedContactStatusText(const ContactSnapshot &contact) const;
+    void setupSidePanel();
+    void setSidePanelVisible(bool visible);
+    void updateSidePanelContent();
+    void setContactDetailsVisible(bool visible);
+    void updateViewToggleAction();
+    void showCurrentFindBar();
+    void updateFindBarVisibility();
+    void hideFindBar();
+    void findInCurrentTab(bool forward);
+    bool findAppointment(const QString &needle, bool forward);
+    bool findContact(const QString &needle, bool forward);
+    bool contactRowMatches(int sourceRow, const QString &needleLower) const;
+
+    QString selectedSidePanelKey;
+    QStandardItemModel *sidePanelModel = nullptr;
+    QByteArray sidePanelSplitterState;
+    QByteArray calendarSplitterState;
+    QSet<QString> hiddenCalendarCollectionIds;
+    QSet<QString> hiddenContactCollectionIds;
+    bool findVisible=false;
+    AppointmentOccurrence clipboardAppointment;
+    bool clipboardAppointmentCut=false;
+
+Q_SIGNALS:
+    void trayPreferenceChanged(bool enabled);
+    void reminderAudioPreferenceChanged(bool enabled);
+    void reminderDataChanged();
 
 
-private slots:
-
-    void timerUpdateSlot();
-
-    void gotoNextMonthSlot();
-    void gotoPreviousMonthSlot();
-    void gotoTodaySlot();    
-    void newContactSlot();
-
-    void increaseFontSlot();
-    void decreaseFontSlot();
-    void resetFontSlot();
+private Q_SLOTS:
 
     void on_actionExit_triggered();
 
-    void on_tableWidgetCalendar_cellClicked(int row, int column);
+    void on_actionNew_Window_triggered();
+
+    void on_actionClose_Window_triggered();
 
     void on_actionNew_Appointment_triggered();
 
+    void on_actionNew_Task_triggered();
+
     void on_listViewDay_doubleClicked(const QModelIndex &index);
-
-    void on_tableWidgetCalendar_cellDoubleClicked(int row, int column);
-
-    void on_actionGeneerate_Repeat_Appointments_triggered();
 
     void on_actionUpcoming_Schedule_triggered();
 
     void on_actionNew_Contact_triggered();
 
-    void on_actionDelete_All_Appointments_triggered();
+    void on_actionDelete_triggered();
 
-    void on_actionDelete_All_Contacts_triggered();
+    void on_actionCut_triggered();
+
+    void on_actionCopy_triggered();
+
+    void on_actionPaste_triggered();
+
+    void on_actionFind_triggered();
 
     void on_actionAbout_triggered();
 
     void on_tableViewContacts_clicked(const QModelIndex &index);
 
-    void on_pushButtonMailTo_clicked();
-
-    void on_pushButtonShowQuickFullView_clicked();
+    void on_actionMail_To_triggered();
 
     void on_actionQuick_Full_View_triggered();
 
@@ -430,11 +374,19 @@ private slots:
 
     void on_actionPreferences_triggered();
 
+    void on_actionAccounts_triggered();
+
+    void on_actionRefresh_triggered();
+
     void on_actionIncrease_Font_triggered();
 
     void on_actionDecrease_Font_triggered();
 
     void on_actionReset_Font_triggered();
+
+    void on_actionSide_Panel_triggered(bool checked);
+
+    void on_actionPrint_triggered();
 
 private:
     Ui::MainWindow *ui;

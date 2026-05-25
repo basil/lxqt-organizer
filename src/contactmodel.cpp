@@ -17,30 +17,69 @@
  ***************************************************************************/
 
 #include "contactmodel.h"
+#include "collectionuiutils.h"
+
+#include <QLocale>
+
+#include <utility>
+
+namespace {
+
+ContactListRow contactRow(const ContactSnapshot &contact, const CollectionSummary &collection)
+{
+    return {CalendarSnapshot::contactDisplaySnapshot(contact, collection), contact};
+}
+
+QList<ContactListRow> contactRows(const QList<ContactSnapshot> &contacts,
+                                  const ContactModel::CollectionSummaryProvider &provider)
+{
+    QList<ContactListRow> rows;
+    rows.reserve(contacts.size());
+    for (const ContactSnapshot &contact : contacts) {
+        const CollectionSummary collection = provider ? provider(contact.storage.collectionId) : CollectionSummary{contact.storage.collectionId, {}, {}, false};
+        rows.append(contactRow(contact, collection));
+    }
+    return rows;
+}
+
+} // namespace
 
 ContactModel::ContactModel(QObject *parent):
    QAbstractTableModel(parent)
 {
-    Q_UNUSED(parent)
 }
 
-ContactModel::ContactModel(const QList<Contact> &contactList, QObject *parent)
+ContactModel::ContactModel(const QList<ContactSnapshot> &contactList, QObject *parent)
+    : QAbstractTableModel(parent),
+      modelContactList(contactRows(contactList, m_collectionSummaryProvider))
 {
-    Q_UNUSED(parent)
-    this->modelContactList=contactList;
 }
 
-void ContactModel::AddContact(const Contact &contact)
+void ContactModel::setCollectionSummaryProvider(CollectionSummaryProvider provider)
+{
+    m_collectionSummaryProvider = std::move(provider);
+    if (!modelContactList.isEmpty()) {
+        Q_EMIT dataChanged(index(0, 0), index(modelContactList.size() - 1, columnCount() - 1));
+    }
+}
+
+void ContactModel::addContactSnapshot(const ContactSnapshot &contact)
 {
     beginInsertRows(QModelIndex(), rowCount(), rowCount());
-    modelContactList.append(contact);
+    modelContactList.append(contactRow(contact, collectionSummary(contact.storage.collectionId)));
     endInsertRows();
 }
 
-Contact ContactModel::getContact(int index)
+void ContactModel::setContactSnapshots(const QList<ContactSnapshot> &contacts)
 {
-    Contact c = modelContactList.value(index);
-    return c;
+    beginResetModel();
+    modelContactList = contactRows(contacts, m_collectionSummaryProvider);
+    endResetModel();
+}
+
+ContactSnapshot ContactModel::getContactSnapshot(int index) const
+{
+    return modelContactList.value(index).edit;
 }
 
 void ContactModel::clearAllContacts()
@@ -52,9 +91,18 @@ void ContactModel::clearAllContacts()
 
 void ContactModel::removeContact(int idx)
 {
-    beginRemoveRows(QModelIndex(), 0, rowCount());
+    if (idx < 0 || idx >= modelContactList.size()) {
+        return;
+    }
+    beginRemoveRows(QModelIndex(), idx, idx);
     modelContactList.removeAt(idx);
     endRemoveRows();
+}
+
+CollectionSummary ContactModel::collectionSummary(const QString &collectionId) const
+{
+    return m_collectionSummaryProvider ? m_collectionSummaryProvider(collectionId)
+                                       : CollectionSummary{collectionId, {}, {}, false};
 }
 
 int ContactModel::rowCount(const QModelIndex &parent) const
@@ -71,60 +119,62 @@ int ContactModel::columnCount(const QModelIndex &parent) const
 
 QVariant ContactModel::data(const QModelIndex &index, int role) const
 {
-    if (!index.isValid())
-           return QVariant();
-       if (index.row() >= modelContactList.size() || index.row() < 0)
-           return QVariant();
+    if (!index.isValid()) {
+        return QVariant();
+    }
+    if (index.row() >= modelContactList.size() || index.row() < 0) {
+        return QVariant();
+    }
 
 
-       if (role == Qt::DisplayRole) {
+    if (role == Qt::DisplayRole) {
 
-           const Contact& c = modelContactList.at(index.row());
-           QDate birthdayDate =QDate::fromString(c.m_birthdate);
-
-           QString birthdayDateStr=QLatin1Char('(')+QString::number(birthdayDate.day())+QLatin1Char('/')
-                              +QString::number(birthdayDate.month())+QLatin1Char('/')
-                              +QString::number(birthdayDate.year())+QLatin1Char(')');
+           const ContactDisplaySnapshot& c = modelContactList.at(index.row()).display;
+           const QDate birthdayDate = c.birthday;
+           const QString birthdayDateStr = birthdayDate.isValid()
+                   ? QLocale().toString(birthdayDate, QLocale::ShortFormat)
+                   : QString();
 
 
            switch (index.column()) {
            case 0:
-               return c.m_id;
+               return c.givenName;
            case 1:
-               return c.m_firstname;
+               return c.additionalName;
            case 2:
-               return c.m_midnames;
+               return c.familyName;
            case 3:
-               return c.m_lastname;
+               return c.preferredEmail;
            case 4:
-               return c.m_email;
+               return c.street;
            case 5:
-               return c.m_street;
+               return c.district;
            case 6:
-               return c.m_district;
+               return c.city;
            case 7:
-               return c.m_city;
+               return c.county;
            case 8:
-               return c.m_county;
+               return c.postcode;
            case 9:
-               return c.m_postcode;
+               return c.country;
            case 10:
-               return c.m_country;
+               return c.phoneNumber;
            case 11:
-               return c.m_telephone;
+               return birthdayDateStr;
            case 12:
-               return birthdayDateStr;           
+               return c.collection.displayName;
 
 
            default:
                return QVariant();
            }
        }
+       else if (role == Qt::DecorationRole && index.column() == 12) {
+           const ContactDisplaySnapshot& c = modelContactList.at(index.row()).display;
+           return CollectionUiUtils::colorSwatchDecoration(c.collection.color);
+       }
        else if (role == Qt::TextAlignmentRole){
-           if (index.column() == 3 || index.column()==4) //start and end times
-               return Qt::AlignCenter;
-           else
-               return Qt::AlignLeft;
+           return static_cast<int>(Qt::AlignVCenter | Qt::AlignLeft);
        }
        return QVariant();
 }
@@ -139,31 +189,31 @@ QVariant ContactModel::headerData(int section, Qt::Orientation orientation, int 
     if (orientation == Qt::Horizontal) {
         switch (section) {
         case 0:
-            return QVariant(QLatin1String("ContactId"));
-        case 1:            
             return t_first_name;
-        case 2:
+        case 1:
             return t_mid_name;
-        case 3:
+        case 2:
             return t_last_name;
-        case 4:
+        case 3:
             return t_email;
-        case 5:
+        case 4:
             return t_street;
-        case 6:
+        case 5:
             return t_district;
-        case 7:
+        case 6:
             return t_city;
-        case 8:
+        case 7:
             return t_county;
-        case 9:
+        case 8:
             return t_postcode;
-        case 10:
+        case 9:
             return t_country;
-        case 11:
+        case 10:
             return t_telephone;
-        case 12:
+        case 11:
             return t_birthday;
+        case 12:
+            return QStringLiteral("Collection");
         default:
             return QVariant();
         }
@@ -230,4 +280,3 @@ void ContactModel::setBirthdayTranslation(QString translation)
 {
     t_birthday=translation;
 }
-

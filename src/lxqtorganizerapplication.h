@@ -19,12 +19,15 @@
 
 #include <LXQt/Application>
 
+#include <QLockFile>
 #include <QPointer>
+#include <QScopedPointer>
 #include <QVector>
 
-#include "dbmanager.h"
-
 class MainWindow;
+class OrganizerApplicationContext;
+class ReminderService;
+class TrayIconController;
 
 class LXQtOrganizerApplication : public LXQt::Application
 {
@@ -35,16 +38,38 @@ public:
     ~LXQtOrganizerApplication() override;
 
     bool init();
+    bool shouldHideWindowToTray(MainWindow *window) const;
+    void hideWindowToTray(MainWindow *window);
 
 public Q_SLOTS:
     void newWindow();
     void activateWindow();
+    void setTrayPreferenceEnabled(bool enabled);
+    bool hasVisibleWindows() const;
+    void toggleTrayWindowVisibility();
+    void createAppointmentFromTray();
+    void createTaskFromTray();
+    void showUpcomingScheduleFromTray();
+    void showPreferencesFromTray();
+    void quitFromTray();
 
 private:
+    bool acquireFallbackInstanceLock();
     bool parseCommandLine();
+    bool isTrayEffectivelyEnabled() const;
+    void ensureReminderService();
+    MainWindow *windowForTrayAction();
+    void showWindow(MainWindow *window);
+    void hideVisibleWindowsToTray();
+    void updateTrayWindowAction();
 
     bool isPrimaryInstance_;
-    DbManager dbm_;
+    bool explicitQuit_ = false;
+    bool trayPreferenceEnabled_ = false;
+    QScopedPointer<QLockFile> fallbackInstanceLock_;
+    QScopedPointer<OrganizerApplicationContext> context_;
+    QScopedPointer<ReminderService> reminderService_;
+    QScopedPointer<TrayIconController> trayIconController_;
     QVector<QPointer<MainWindow>> windows_;
 };
 

@@ -6,217 +6,336 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>601</width>
-    <height>559</height>
+    <width>640</width>
+    <height>720</height>
    </rect>
   </property>
-  <property name="windowTitle">
-   <string>Dialog</string>
+  <property name="minimumSize">
+   <size>
+    <width>560</width>
+    <height>0</height>
+   </size>
   </property>
-  <layout class="QGridLayout" name="gridLayout_2">
-   <item row="0" column="0">
-    <layout class="QVBoxLayout" name="verticalLayout">
-     <item>
-      <layout class="QHBoxLayout" name="horizontalLayout">
-       <item>
-        <widget class="QLabel" name="labelDate">
-         <property name="text">
-          <string>Appointment Date:</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="labelDateValue">
-         <property name="font">
-          <font>
-           <weight>75</weight>
-           <bold>true</bold>
-          </font>
-         </property>
-         <property name="text">
-          <string>theDate</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer_2">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <layout class="QGridLayout" name="gridLayout">
-       <item row="0" column="0">
-        <widget class="QLabel" name="labelTitle">
-         <property name="text">
-          <string>Title:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="1">
-        <widget class="QLineEdit" name="lineEditTitle">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="0">
-        <widget class="QLabel" name="labelLocation">
-         <property name="text">
-          <string>Location:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="1">
-        <widget class="QLineEdit" name="lineEditLocation">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="0">
-        <widget class="QLabel" name="labelDescription">
-         <property name="text">
-          <string>Notes:</string>
-         </property>
-         <property name="alignment">
-          <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="1">
-        <widget class="QTextEdit" name="textEditDescription">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-         <property name="maximumSize">
-          <size>
-           <width>16777215</width>
-           <height>200</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_2">
-       <item>
-        <widget class="QCheckBox" name="checkBoxAllDay">
-         <property name="text">
-          <string>All Day</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>13</width>
-           <height>30</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QLabel" name="labelStarts">
-         <property name="text">
-          <string>Start Time:</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QTimeEdit" name="timeEditStartTime"/>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer_10">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>13</width>
-           <height>30</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QLabel" name="labelEndTime">
-         <property name="text">
-          <string>End Time: </string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QTimeEdit" name="timeEditEndTime"/>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer_9">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>13</width>
-           <height>30</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_3">
-       <item>
-        <widget class="QCheckBox" name="checkBoxReminder">
-         <property name="text">
-          <string>Reminder: </string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QComboBox" name="comboBoxReminder"/>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer_8">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
-     </item>
-    </layout>
+  <property name="windowTitle">
+   <string>Appointment</string>
+  </property>
+  <property name="sizeGripEnabled">
+   <bool>true</bool>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupDetails">
+     <property name="title">
+      <string>Details</string>
+     </property>
+     <layout class="QFormLayout" name="detailsForm">
+      <property name="fieldGrowthPolicy">
+       <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelTitle">
+        <property name="text">
+         <string>&amp;Title</string>
+        </property>
+        <property name="buddy">
+         <cstring>lineEditTitle</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="lineEditTitle"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelLocation">
+        <property name="text">
+         <string>&amp;Location</string>
+        </property>
+        <property name="buddy">
+         <cstring>lineEditLocation</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="lineEditLocation"/>
+      </item>
+     </layout>
+    </widget>
    </item>
-   <item row="1" column="0">
+   <item>
+    <widget class="QGroupBox" name="groupTime">
+     <property name="title">
+      <string>Time</string>
+     </property>
+     <layout class="QFormLayout" name="timeLayout">
+      <property name="fieldGrowthPolicy">
+       <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelDate">
+        <property name="text">
+         <string>&amp;Date</string>
+        </property>
+        <property name="buddy">
+         <cstring>dateEditDate</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QDateEdit" name="dateEditDate">
+        <property name="calendarPopup">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QCheckBox" name="checkBoxAllDay">
+        <property name="text">
+         <string>All &amp;day</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="labelStartTime">
+        <property name="text">
+         <string>&amp;Start time</string>
+        </property>
+        <property name="buddy">
+         <cstring>timeEditStart</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QTimeEdit" name="timeEditStart"/>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="labelEndTime">
+        <property name="text">
+         <string>&amp;End time</string>
+        </property>
+        <property name="buddy">
+         <cstring>timeEditEnd</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QTimeEdit" name="timeEditEnd"/>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="labelTimeZone">
+        <property name="text">
+         <string>Time &amp;zone</string>
+        </property>
+        <property name="buddy">
+         <cstring>comboTimeZone</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="TimeZoneComboBox" name="comboTimeZone"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="RecurrenceEditor" name="recurrenceEditor"/>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupCalendar">
+     <property name="title">
+      <string>Calendar</string>
+     </property>
+     <layout class="QFormLayout" name="calendarLayout">
+      <property name="fieldGrowthPolicy">
+       <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelCollection">
+        <property name="text">
+         <string>&amp;Calendar</string>
+        </property>
+        <property name="buddy">
+         <cstring>comboCollection</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="comboCollection"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelPriority">
+        <property name="text">
+         <string>&amp;Priority</string>
+        </property>
+        <property name="buddy">
+         <cstring>comboPriority</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="PriorityComboBox" name="comboPriority"/>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="labelHighlight">
+        <property name="text">
+         <string>&amp;Highlight</string>
+        </property>
+        <property name="buddy">
+         <cstring>comboHighlight</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="HighlightComboBox" name="comboHighlight"/>
+      </item>
+      <item row="3" column="1">
+       <widget class="QCheckBox" name="checkBoxDone">
+        <property name="text">
+         <string>&amp;Done</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupAlarms">
+     <property name="title">
+      <string>Alerts</string>
+     </property>
+     <layout class="QVBoxLayout" name="alarmsLayout">
+      <item>
+       <layout class="QFormLayout" name="alertsFormLayout">
+        <property name="fieldGrowthPolicy">
+         <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+        </property>
+        <item row="0" column="0">
+         <widget class="QLabel" name="labelEarlyWarning">
+          <property name="text">
+           <string>&amp;Early warning</string>
+          </property>
+          <property name="buddy">
+           <cstring>spinBoxEarlyWarning</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QSpinBox" name="spinBoxEarlyWarning">
+          <property name="suffix">
+           <string> days before</string>
+          </property>
+          <property name="minimum">
+           <number>0</number>
+          </property>
+          <property name="maximum">
+           <number>15</number>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="labelAlarmsHelp">
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+        <property name="text">
+         <string>Alarm times are in minutes before the appointment. Drag from the well at the right of the scale to add an alarm; drag an alarm away to remove it.</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="AlarmRulerWidget" name="alarmRuler"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupLinks">
+     <property name="title">
+      <string>Links</string>
+     </property>
+     <layout class="QFormLayout" name="linksLayout">
+      <property name="fieldGrowthPolicy">
+       <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelAttachment">
+        <property name="text">
+         <string>&amp;Attachment</string>
+        </property>
+        <property name="buddy">
+         <cstring>lineEditAttachment</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <layout class="QHBoxLayout" name="attachmentLayout">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QLineEdit" name="lineEditAttachment"/>
+        </item>
+        <item>
+         <widget class="QToolButton" name="toolButtonAttachment">
+          <property name="toolTip">
+           <string>Choose attachment file</string>
+          </property>
+          <property name="text">
+           <string>...</string>
+          </property>
+          <property name="icon">
+           <iconset theme="document-open"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelUrl">
+        <property name="text">
+         <string>&amp;URL</string>
+        </property>
+        <property name="buddy">
+         <cstring>lineEditUrl</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="lineEditUrl"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupNotes">
+     <property name="title">
+      <string>Notes</string>
+     </property>
+     <layout class="QVBoxLayout" name="notesLayout">
+      <item>
+       <widget class="QTextEdit" name="textEditNotes">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>120</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QDialogButtonBox" name="buttonBox">
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
@@ -228,39 +347,65 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>HighlightComboBox</class>
+   <extends>QComboBox</extends>
+   <header>incidenceeditorwidgets.h</header>
+  </customwidget>
+  <customwidget>
+   <class>TimeZoneComboBox</class>
+   <extends>QComboBox</extends>
+   <header>incidenceeditorwidgets.h</header>
+  </customwidget>
+  <customwidget>
+   <class>PriorityComboBox</class>
+   <extends>QComboBox</extends>
+   <header>incidenceeditorwidgets.h</header>
+  </customwidget>
+  <customwidget>
+   <class>AlarmRulerWidget</class>
+   <extends>QWidget</extends>
+   <header>incidenceeditorwidgets.h</header>
+  </customwidget>
+  <customwidget>
+   <class>RecurrenceEditor</class>
+   <extends>QGroupBox</extends>
+   <header>incidenceeditorwidgets.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
+ <tabstops>
+  <tabstop>lineEditTitle</tabstop>
+  <tabstop>lineEditLocation</tabstop>
+  <tabstop>dateEditDate</tabstop>
+  <tabstop>checkBoxAllDay</tabstop>
+  <tabstop>timeEditStart</tabstop>
+  <tabstop>timeEditEnd</tabstop>
+  <tabstop>comboTimeZone</tabstop>
+  <tabstop>comboCollection</tabstop>
+  <tabstop>comboPriority</tabstop>
+  <tabstop>comboHighlight</tabstop>
+  <tabstop>checkBoxDone</tabstop>
+  <tabstop>spinBoxEarlyWarning</tabstop>
+  <tabstop>alarmRuler</tabstop>
+  <tabstop>lineEditAttachment</tabstop>
+  <tabstop>toolButtonAttachment</tabstop>
+  <tabstop>lineEditUrl</tabstop>
+  <tabstop>textEditNotes</tabstop>
+ </tabstops>
  <connections>
   <connection>
    <sender>buttonBox</sender>
    <signal>accepted()</signal>
    <receiver>DialogAppointment</receiver>
    <slot>accept()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>248</x>
-     <y>254</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>157</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>buttonBox</sender>
    <signal>rejected()</signal>
    <receiver>DialogAppointment</receiver>
    <slot>reject()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>316</x>
-     <y>260</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>286</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
  </connections>
 </ui>

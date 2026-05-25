@@ -6,285 +6,331 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>710</width>
-    <height>594</height>
+    <width>620</width>
+    <height>520</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Contact</string>
   </property>
-  <layout class="QGridLayout" name="gridLayout_3">
-   <item row="0" column="0">
-    <layout class="QVBoxLayout" name="verticalLayout">
-     <item>
-      <layout class="QGridLayout" name="gridLayout">
-       <item row="0" column="0">
-        <widget class="QLabel" name="labelFirstName">
-         <property name="text">
-          <string>First Name:     </string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="1">
-        <widget class="QLineEdit" name="lineEditFirstName">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="0">
-        <widget class="QLabel" name="labelMidNames">
-         <property name="text">
-          <string>Middle Names:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="1">
-        <widget class="QLineEdit" name="lineEditMiddleNames">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="0">
-        <widget class="QLabel" name="labelLastName">
-         <property name="text">
-          <string>Last Name:     </string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="1">
-        <widget class="QLineEdit" name="lineEditLastName">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="0">
-        <widget class="QLabel" name="labelEmail">
-         <property name="text">
-          <string>Email:             </string>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="1">
-        <widget class="QLineEdit" name="lineEditEmail">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <layout class="QHBoxLayout" name="horizontalLayout">
+  <property name="sizeGripEnabled">
+   <bool>true</bool>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <property name="documentMode">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="tabIdentity">
+      <attribute name="title">
+       <string>Identity</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="identityLayout">
        <item>
-        <widget class="QCheckBox" name="checkBoxBirthdayUnknown">
-         <property name="text">
-          <string>Birthday Unknown </string>
+        <widget class="QGroupBox" name="nameGroupBox">
+         <property name="title">
+          <string>Name</string>
          </property>
+         <layout class="QFormLayout" name="nameFormLayout">
+          <property name="fieldGrowthPolicy">
+           <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelFirstName">
+            <property name="text">
+             <string>&amp;First name</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditFirstName</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="lineEditFirstName"/>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelMidNames">
+            <property name="text">
+             <string>&amp;Middle names</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditMiddleNames</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="lineEditMiddleNames"/>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="labelLastName">
+            <property name="text">
+             <string>&amp;Last name</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditLastName</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="lineEditLastName"/>
+          </item>
+         </layout>
         </widget>
        </item>
        <item>
-        <spacer name="horizontalSpacer">
+        <widget class="QGroupBox" name="contactGroupBox">
+         <property name="title">
+          <string>Contact</string>
+         </property>
+         <layout class="QFormLayout" name="contactFormLayout">
+          <property name="fieldGrowthPolicy">
+           <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelEmail">
+            <property name="text">
+             <string>&amp;Email</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditEmail</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="lineEditEmail"/>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelPhone">
+            <property name="text">
+             <string>&amp;Phone</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditTelephone</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="lineEditTelephone"/>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="labelCollection">
+            <property name="text">
+             <string>&amp;Collection</string>
+            </property>
+            <property name="buddy">
+             <cstring>comboBoxCollection</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QWidget" name="collectionFieldWidget" native="true">
+            <layout class="QHBoxLayout" name="collectionFieldLayout">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLineEdit" name="lineEditCollection">
+               <property name="readOnly">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="comboBoxCollection"/>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="birthdayGroupBox">
+         <property name="title">
+          <string>Birthday</string>
+         </property>
+         <layout class="QFormLayout" name="birthdayFormLayout">
+          <property name="fieldGrowthPolicy">
+           <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelBornOn">
+            <property name="text">
+             <string>&amp;Born on</string>
+            </property>
+            <property name="buddy">
+             <cstring>dateEditBirthDate</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QDateEdit" name="dateEditBirthDate">
+            <property name="calendarPopup">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QCheckBox" name="checkBoxBirthdayUnknown">
+            <property name="text">
+             <string>Birthday &amp;unknown</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QCheckBox" name="checkBoxAddBirthdayToCal">
+            <property name="toolTip">
+             <string>Add this contact's birthday to the calendar.</string>
+            </property>
+            <property name="text">
+             <string>Add to &amp;calendar</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="identitySpacer">
          <property name="orientation">
-          <enum>Qt::Horizontal</enum>
+          <enum>Qt::Vertical</enum>
          </property>
          <property name="sizeHint" stdset="0">
           <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QLabel" name="labelBornOn">
-         <property name="text">
-          <string>Born On:</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QDateEdit" name="dateEditBirthDate"/>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="checkBoxAddBirthdayToCal">
-         <property name="text">
-          <string>Add To Calendar</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <layout class="QGridLayout" name="gridLayout_2">
-       <item row="0" column="0">
-        <widget class="QLabel" name="labelStreet">
-         <property name="text">
-          <string>Street:     </string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="1">
-        <widget class="QLineEdit" name="lineEditStreet">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="0">
-        <widget class="QLabel" name="labelDistrict">
-         <property name="text">
-          <string>District:   </string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="1">
-        <widget class="QLineEdit" name="lineEditDistrict">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="0">
-        <widget class="QLabel" name="labelCity">
-         <property name="text">
-          <string>City:        </string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="1">
-        <widget class="QLineEdit" name="lineEditCity">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="0">
-        <widget class="QLabel" name="labelCounty">
-         <property name="text">
-          <string>County:   </string>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="1">
-        <widget class="QLineEdit" name="lineEditCounty">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="4" column="0">
-        <widget class="QLabel" name="labelPostcode">
-         <property name="text">
-          <string>Postcode:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="4" column="1">
-        <widget class="QLineEdit" name="lineEditPostcode">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="5" column="0">
-        <widget class="QLabel" name="labelCountry">
-         <property name="text">
-          <string>Country:  </string>
-         </property>
-        </widget>
-       </item>
-       <item row="5" column="1">
-        <widget class="QLineEdit" name="lineEditCountry">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-       <item row="6" column="0">
-        <widget class="QLabel" name="labelPhone">
-         <property name="text">
-          <string>Phone:    </string>
-         </property>
-        </widget>
-       </item>
-       <item row="6" column="1">
-        <widget class="QLineEdit" name="lineEditTelephone">
-         <property name="minimumSize">
-          <size>
-           <width>400</width>
-           <height>0</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_2">
-       <item>
-        <widget class="QCheckBox" name="checkBoxDelete">
-         <property name="font">
-          <font>
-           <weight>75</weight>
-           <bold>true</bold>
-          </font>
-         </property>
-         <property name="text">
-          <string>Delete Contact</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer_2">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
+           <width>20</width>
+           <height>40</height>
           </size>
          </property>
         </spacer>
        </item>
       </layout>
-     </item>
-    </layout>
+     </widget>
+     <widget class="QWidget" name="tabAddress">
+      <attribute name="title">
+       <string>Address</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="addressLayout">
+       <item>
+        <widget class="QGroupBox" name="addressGroupBox">
+         <property name="title">
+          <string>Postal Address</string>
+         </property>
+         <layout class="QFormLayout" name="addressFormLayout">
+          <property name="fieldGrowthPolicy">
+           <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelStreet">
+            <property name="text">
+             <string>&amp;Street</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditStreet</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="lineEditStreet"/>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelDistrict">
+            <property name="text">
+             <string>&amp;District</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditDistrict</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="lineEditDistrict"/>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="labelCity">
+            <property name="text">
+             <string>&amp;City</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditCity</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="lineEditCity"/>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="labelCounty">
+            <property name="text">
+             <string>C&amp;ounty</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditCounty</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QLineEdit" name="lineEditCounty"/>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="labelPostcode">
+            <property name="text">
+             <string>Post&amp;code</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditPostcode</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QLineEdit" name="lineEditPostcode"/>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="labelCountry">
+            <property name="text">
+             <string>Co&amp;untry</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEditCountry</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QLineEdit" name="lineEditCountry"/>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="addressSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
    </item>
-   <item row="1" column="0">
+   <item>
     <widget class="QDialogButtonBox" name="buttonBox">
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
@@ -297,38 +343,36 @@
   </layout>
  </widget>
  <resources/>
+ <tabstops>
+  <tabstop>tabWidget</tabstop>
+  <tabstop>lineEditFirstName</tabstop>
+  <tabstop>lineEditMiddleNames</tabstop>
+  <tabstop>lineEditLastName</tabstop>
+  <tabstop>lineEditEmail</tabstop>
+  <tabstop>lineEditTelephone</tabstop>
+  <tabstop>comboBoxCollection</tabstop>
+  <tabstop>dateEditBirthDate</tabstop>
+  <tabstop>checkBoxBirthdayUnknown</tabstop>
+  <tabstop>checkBoxAddBirthdayToCal</tabstop>
+  <tabstop>lineEditStreet</tabstop>
+  <tabstop>lineEditDistrict</tabstop>
+  <tabstop>lineEditCity</tabstop>
+  <tabstop>lineEditCounty</tabstop>
+  <tabstop>lineEditPostcode</tabstop>
+  <tabstop>lineEditCountry</tabstop>
+ </tabstops>
  <connections>
   <connection>
    <sender>buttonBox</sender>
    <signal>accepted()</signal>
    <receiver>DialogContact</receiver>
    <slot>accept()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>248</x>
-     <y>254</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>157</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>buttonBox</sender>
    <signal>rejected()</signal>
    <receiver>DialogContact</receiver>
    <slot>reject()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>316</x>
-     <y>260</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>286</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
  </connections>
 </ui>

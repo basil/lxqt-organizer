@@ -19,6 +19,8 @@
 #include "dialogcontact.h"
 #include "ui_dialogcontact.h"
 
+#include "contactutils.h"
+
 DialogContact::DialogContact(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::DialogContact)
@@ -26,7 +28,6 @@ DialogContact::DialogContact(QWidget *parent) :
     ui->setupUi(this);
     //New Contact
     //setWindowTitle(QStringLiteral("New Contact"));
-    ui->checkBoxDelete->hide();
     this->birthDate=QDate(); //null
 
     //setLabelTranslations();
@@ -34,60 +35,12 @@ DialogContact::DialogContact(QWidget *parent) :
 
     //ui->checkBoxBirthdayUnknown->setText(QStringLiteral("Birthday Unknown"));
     //ui->checkBoxAddBirthdayToCal->setText(QStringLiteral("Add To Calendar"));
-    ui->checkBoxBirthdayUnknown->setCheckState(Qt::Unchecked);
     ui->dateEditBirthDate->setDate(QDate::currentDate());
+    ui->checkBoxBirthdayUnknown->setCheckState(Qt::Checked);
+    ui->lineEditCollection->hide();
+    ui->comboBoxCollection->show();
 
 }
-
-DialogContact::DialogContact(Contact *theContact, QWidget *parent):
-    QDialog(parent),
-    ui(new Ui::DialogContact)
-{
-    ui->setupUi(this);
-    //Update Contact
-
-    ui->checkBoxDelete->show();
-    //setLabelTranslations();
-
-    ui->lineEditFirstName->setText(theContact->m_firstname);
-    ui->lineEditMiddleNames->setText(theContact->m_midnames);
-    ui->lineEditLastName->setText(theContact->m_lastname);
-    ui->lineEditEmail->setText(theContact->m_email);
-    ui->lineEditStreet->setText(theContact->m_street);
-    ui->lineEditDistrict->setText(theContact->m_district);
-    ui->lineEditCity->setText(theContact->m_city);
-    ui->lineEditCounty->setText(theContact->m_county);
-    ui->lineEditPostcode->setText(theContact->m_postcode);
-    ui->lineEditCountry->setText(theContact->m_country);
-    ui->lineEditTelephone->setText(theContact->m_telephone);
-
-
-    this->birthDate=QDate::fromString(theContact->m_birthdate);
-
-    //qDebug()<<"Contact Dialog: birthdate = "<<birthDate.toString();
-    if (!birthDate.isNull())
-    {
-        ui->dateEditBirthDate->setDate(this->birthDate);
-    }
-    else {
-
-        //qDebug()<<"Set checked state...";
-        ui->dateEditBirthDate->clear();
-        ui->checkBoxBirthdayUnknown->setCheckState(Qt::Checked);
-    }
-
-    this->addToCalendar=theContact->m_addToCalendar;
-
-    if (addToCalendar==1)
-    {
-        ui->checkBoxAddBirthdayToCal->setCheckState(Qt::Checked);
-    }
-    else {
-        ui->checkBoxAddBirthdayToCal->setCheckState(Qt::Unchecked);
-    }
-
-}
-
 
 DialogContact::~DialogContact()
 {
@@ -96,84 +49,142 @@ DialogContact::~DialogContact()
 
 QString DialogContact::getFirstName()
 {
-    firstName = ui->lineEditFirstName->text();
-    return firstName;
+    return data().firstName;
 }
 
 QString DialogContact::getMiddleNames()
 {
-    middleNames=ui->lineEditMiddleNames->text();
-    return middleNames;
+    return data().middleNames;
 }
 
 QString DialogContact::getLastName()
 {
-    lastName=ui->lineEditLastName->text();
-    return lastName;
+    return data().lastName;
 }
 
 QString DialogContact::getEmail()
 {
-    email=ui->lineEditEmail->text();
-    return email;
+    return data().email;
+}
+
+QString DialogContact::getCollectionId() const
+{
+    return ui->comboBoxCollection->currentData().toString();
+}
+
+void DialogContact::setCollectionOptions(const QList<QPair<QString, QString>> &collections, int currentIndex)
+{
+    ui->comboBoxCollection->clear();
+    for (const QPair<QString, QString> &collection : collections) {
+        ui->comboBoxCollection->addItem(collection.first, collection.second);
+    }
+    if (currentIndex >= 0 && currentIndex < ui->comboBoxCollection->count()) {
+        ui->comboBoxCollection->setCurrentIndex(currentIndex);
+    }
+    ui->comboBoxCollection->setEnabled(ui->comboBoxCollection->count() > 1);
+    ui->labelCollection->setVisible(!collections.isEmpty());
+    ui->labelCollection->setBuddy(ui->comboBoxCollection);
+    ui->comboBoxCollection->setVisible(!collections.isEmpty());
+    ui->lineEditCollection->hide();
 }
 
 QDate DialogContact::getBirthDate()
 {
-    return this->birthDate;
+    return data().birthDate;
 }
 
 int DialogContact::getAddToCalendar()
 {
-    return this->addToCalendar;
+    return data().addToCalendar;
 }
 
 QString DialogContact::getStreet()
 {
-    this->street=ui->lineEditStreet->text();
-    return this->street;
+    return data().street;
 }
 
 QString DialogContact::getDistrict()
 {
-    this->district=ui->lineEditDistrict->text();
-    return this->district;
+    return data().district;
 }
 
 QString DialogContact::getCity()
 {
-    this->city =ui->lineEditCity->text();
-    return this->city;
+    return data().city;
 }
 
 QString DialogContact::getCounty()
 {
-    this->county=ui->lineEditCounty->text();
-    return this->county;
+    return data().county;
 }
 
 QString DialogContact::getPostcode()
 {
-    this->postcode=ui->lineEditPostcode->text();
-    return this->postcode;
+    return data().postcode;
 
 }
 
 QString DialogContact::getCountry()
 {
-    this->country=ui->lineEditCountry->text();
-    return this->country;
+    return data().country;
 }
 
 QString DialogContact::getPhoneNumber()
 {
-    this->phoneNumber=ui->lineEditTelephone->text();
-    return this->phoneNumber;
+    return data().phoneNumber;
 }
 
-bool DialogContact::getDeleteRequested()
+ContactEditorData DialogContact::data() const
 {
-    return this->deleteRequested;
+    ContactEditorData value;
+    value.firstName = ui->lineEditFirstName->text().trimmed();
+    value.middleNames = ui->lineEditMiddleNames->text().trimmed();
+    value.lastName = ui->lineEditLastName->text().trimmed();
+    value.email = ui->lineEditEmail->text().trimmed();
+    value.street = ui->lineEditStreet->text().trimmed();
+    value.district = ui->lineEditDistrict->text().trimmed();
+    value.city = ui->lineEditCity->text().trimmed();
+    value.county = ui->lineEditCounty->text().trimmed();
+    value.postcode = ui->lineEditPostcode->text().trimmed();
+    value.country = ui->lineEditCountry->text().trimmed();
+    value.phoneNumber = ui->lineEditTelephone->text().trimmed();
+    value.birthDate = ui->checkBoxBirthdayUnknown->isChecked() ? QDate() : ui->dateEditBirthDate->date();
+    value.addToCalendar = ui->checkBoxAddBirthdayToCal->isChecked() && value.birthDate.isValid() ? 1 : 0;
+    value.collectionId = ui->comboBoxCollection->currentData().toString();
+    return value;
+}
+
+void DialogContact::setData(const ContactEditorData &data)
+{
+    ui->lineEditFirstName->setText(data.firstName);
+    ui->lineEditMiddleNames->setText(data.middleNames);
+    ui->lineEditLastName->setText(data.lastName);
+    ui->lineEditEmail->setText(data.email);
+    ui->lineEditStreet->setText(data.street);
+    ui->lineEditDistrict->setText(data.district);
+    ui->lineEditCity->setText(data.city);
+    ui->lineEditCounty->setText(data.county);
+    ui->lineEditPostcode->setText(data.postcode);
+    ui->lineEditCountry->setText(data.country);
+    ui->lineEditTelephone->setText(data.phoneNumber);
+    if (data.birthDate.isValid()) {
+        ui->checkBoxBirthdayUnknown->setChecked(false);
+        ui->dateEditBirthDate->setDate(data.birthDate);
+        ui->dateEditBirthDate->setEnabled(true);
+        ui->checkBoxAddBirthdayToCal->setEnabled(true);
+        ui->labelBornOn->setEnabled(true);
+    } else {
+        ui->checkBoxBirthdayUnknown->setChecked(true);
+        ui->dateEditBirthDate->clear();
+        ui->dateEditBirthDate->setEnabled(false);
+        ui->checkBoxAddBirthdayToCal->setEnabled(false);
+        ui->labelBornOn->setEnabled(false);
+    }
+    ui->checkBoxAddBirthdayToCal->setChecked(data.addToCalendar == 1 && data.birthDate.isValid());
+    const int collectionIndex = ui->comboBoxCollection->findData(data.collectionId);
+    if (collectionIndex >= 0) {
+        ui->comboBoxCollection->setCurrentIndex(collectionIndex);
+    }
 }
 
 void DialogContact::setDialogTitleTranslation(QString translation)
@@ -199,6 +210,11 @@ void DialogContact::setLastNameTranslation(QString translation)
 void DialogContact::setEmailTranslation(QString translation)
 {
     t_email=translation;
+}
+
+void DialogContact::setCollectionTranslation(QString translation)
+{
+    t_collection=translation;
 }
 
 void DialogContact::setStreetTranslation(QString translation)
@@ -251,11 +267,6 @@ void DialogContact::setAddToCalendarTranslation(QString translation)
     t_add_to_calendar=translation;
 }
 
-void DialogContact::setDeleteTranslation(QString translation)
-{
-    t_delete=translation;
-}
-
 void DialogContact::setLabelTranslations()
 {
     setWindowTitle(t_dialog_title);
@@ -263,6 +274,7 @@ void DialogContact::setLabelTranslations()
     ui->labelMidNames->setText(t_mid_name);
     ui->labelLastName->setText(t_last_name);
     ui->labelEmail->setText(t_email);
+    ui->labelCollection->setText(t_collection);
     ui->labelStreet->setText(t_street);
     ui->labelDistrict->setText(t_district);
     ui->labelCity->setText(t_city);
@@ -274,13 +286,12 @@ void DialogContact::setLabelTranslations()
     ui->checkBoxBirthdayUnknown->setText(t_birthday_unknown);
     ui->labelBornOn->setText(t_born_on);
     ui->checkBoxAddBirthdayToCal->setText(t_add_to_calendar);
-    ui->checkBoxDelete->setText(t_delete);
-
 }
 
 void DialogContact::accept()
 {
-    if (this->getFirstName().isEmpty() || this->getLastName().isEmpty())
+    const ContactEditorData value = data();
+    if (value.firstName.isEmpty() || value.lastName.isEmpty())
     {
         QMessageBox::information(this, QStringLiteral("Empty Details"),
                                  QStringLiteral("Must enter first and last name"));
@@ -303,6 +314,7 @@ void DialogContact::on_checkBoxBirthdayUnknown_stateChanged(int arg1)
         birthDate=QDate::currentDate();
     }
     else if (arg1==Qt::Checked) {
+        ui->dateEditBirthDate->clear();
         ui->dateEditBirthDate->setEnabled(false);
         ui->checkBoxAddBirthdayToCal->setEnabled(false);
         ui->labelBornOn->setEnabled(false);
@@ -325,16 +337,5 @@ void DialogContact::on_checkBoxAddBirthdayToCal_stateChanged(int arg1)
     }
     else if (arg1==Qt::Checked) {
         addToCalendar=1;
-    }
-}
-
-void DialogContact::on_checkBoxDelete_stateChanged(int arg1)
-{
-    if (arg1==Qt::Unchecked)
-    {
-        deleteRequested=false;
-    }
-    else if (arg1==Qt::Checked) {
-        deleteRequested =true;
     }
 }

@@ -11,111 +11,489 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>Organizer</string>
   </property>
   <widget class="QWidget" name="centralWidget">
    <layout class="QGridLayout" name="gridLayout_2">
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <property name="spacing">
+     <number>0</number>
+    </property>
     <item row="0" column="0">
-     <widget class="QTabWidget" name="tabWidget">
-      <property name="currentIndex">
+     <widget class="QSplitter" name="splitter">
+      <property name="lineWidth">
        <number>0</number>
       </property>
-      <widget class="QWidget" name="tabCalendar">
-       <attribute name="title">
-        <string>Calendar</string>
-       </attribute>
-       <layout class="QGridLayout" name="gridLayout">
-        <item row="0" column="0">
-         <layout class="QVBoxLayout" name="verticalLayout" stretch="0,70,30">
-          <item>
-           <layout class="QHBoxLayout" name="horizontalLayout">
-            <item>
-             <widget class="QLabel" name="labelCalendarHeader">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="text">
-               <string>MonthYear</string>
-              </property>
-              <property name="alignment">
-               <set>Qt::AlignCenter</set>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <widget class="QTableWidget" name="tableWidgetCalendar">
-            <property name="frameShape">
-             <enum>QFrame::StyledPanel</enum>
-            </property>
-            <property name="frameShadow">
-             <enum>QFrame::Raised</enum>
-            </property>
-            <property name="lineWidth">
-             <number>4</number>
-            </property>
-            <property name="midLineWidth">
-             <number>1</number>
-            </property>
-            <property name="verticalScrollBarPolicy">
-             <enum>Qt::ScrollBarAlwaysOff</enum>
-            </property>
-            <property name="editTriggers">
-             <set>QAbstractItemView::NoEditTriggers</set>
-            </property>
-            <property name="textElideMode">
-             <enum>Qt::ElideRight</enum>
-            </property>
-            <property name="horizontalScrollMode">
-             <enum>QAbstractItemView::ScrollPerItem</enum>
-            </property>
-            <property name="gridStyle">
-             <enum>Qt::SolidLine</enum>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QListView" name="listViewDay"/>
-          </item>
-         </layout>
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <widget class="QWidget" name="sidePanel">
+       <property name="minimumSize">
+        <size>
+         <width>140</width>
+         <height>0</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="sidePanelLayout">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QTreeView" name="treeViewSidePanel">
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="textElideMode">
+           <enum>Qt::ElideMiddle</enum>
+          </property>
+          <property name="horizontalScrollBarPolicy">
+           <enum>Qt::ScrollBarAlwaysOff</enum>
+          </property>
+          <property name="contextMenuPolicy">
+           <enum>Qt::CustomContextMenu</enum>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>false</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="rootIsDecorated">
+           <bool>false</bool>
+          </property>
+          <property name="uniformRowHeights">
+           <bool>true</bool>
+          </property>
+          <property name="itemsExpandable">
+           <bool>true</bool>
+          </property>
+          <property name="expandsOnDoubleClick">
+           <bool>false</bool>
+          </property>
+          <property name="headerHidden">
+           <bool>true</bool>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>
-      <widget class="QWidget" name="tabContacts">
-       <attribute name="title">
-        <string>Contacts</string>
-       </attribute>
-       <layout class="QGridLayout" name="gridLayout_3">
-        <item row="0" column="0">
-         <layout class="QVBoxLayout" name="verticalLayout_2">
-          <item>
-           <widget class="QTableView" name="tableViewContacts"/>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <widget class="QTabWidget" name="tabWidget">
+       <property name="currentIndex">
+        <number>0</number>
+       </property>
+       <property name="documentMode">
+        <bool>true</bool>
+       </property>
+       <widget class="QWidget" name="tabCalendar">
+        <attribute name="title">
+         <string>Calendar</string>
+        </attribute>
+        <layout class="QGridLayout" name="gridLayout">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <item row="0" column="0">
+          <widget class="QSplitter" name="calendarSplitter">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <widget class="QWidget" name="calendarListPane" native="true">
+            <property name="minimumSize">
+             <size>
+              <width>300</width>
+              <height>0</height>
+             </size>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayoutCalendarListPane">
+             <property name="spacing">
+              <number>0</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="MonthCalendarWidget" name="tableWidgetCalendar">
+               <property name="minimumSize">
+                <size>
+                 <width>300</width>
+                 <height>220</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>16777215</width>
+                 <height>260</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QWidget" name="calendarNavigationBar" native="true">
+               <layout class="QHBoxLayout" name="horizontalLayoutCalendarNavigation">
+                <property name="spacing">
+                 <number>0</number>
+                </property>
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="QToolButton" name="pushButtonPreviousCalendar">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="text">
+                   <string>Prev</string>
+                  </property>
+                  <property name="toolButtonStyle">
+                   <enum>Qt::ToolButtonTextBesideIcon</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QToolButton" name="pushButtonTodayCalendar">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="text">
+                   <string>Today</string>
+                  </property>
+                  <property name="toolButtonStyle">
+                   <enum>Qt::ToolButtonTextBesideIcon</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QToolButton" name="pushButtonNextCalendar">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="text">
+                   <string>Next</string>
+                  </property>
+                  <property name="toolButtonStyle">
+                   <enum>Qt::ToolButtonTextBesideIcon</enum>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QWidget" name="appointmentsPane" native="true">
+               <layout class="QVBoxLayout" name="verticalLayoutAppointments">
+                <property name="spacing">
+                 <number>0</number>
+                </property>
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="QLineEdit" name="lineEditQuickTask">
+                  <property name="toolTip">
+                   <string>Add a task for the selected day. Press Enter to save.</string>
+                  </property>
+                  <property name="placeholderText">
+                   <string>Add task</string>
+                  </property>
+                  <property name="clearButtonEnabled">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QTableView" name="listViewDay"/>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="DayTimelineWidget" name="dayTimeline"/>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QWidget" name="widgetAppointmentFindBar" native="true">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <layout class="QHBoxLayout" name="horizontalLayoutAppointmentFind">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
             <item>
-             <widget class="QPushButton" name="pushButtonShowQuickFullView">
-              <property name="text">
-               <string>Show Quick/Full View</string>
+             <widget class="QToolButton" name="toolButtonCloseAppointmentFind">
+              <property name="toolTip">
+               <string>Close Find Bar</string>
+              </property>
+              <property name="icon">
+               <iconset theme="window-close">
+                <normaloff>.</normaloff>.</iconset>
+              </property>
+              <property name="autoRaise">
+               <bool>true</bool>
               </property>
              </widget>
             </item>
             <item>
-             <widget class="QPushButton" name="pushButtonMailTo">
+             <widget class="QLineEdit" name="lineEditAppointmentFind">
+              <property name="clearButtonEnabled">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="toolButtonAppointmentFindPrev">
+              <property name="toolTip">
+               <string>Find Previous</string>
+              </property>
+              <property name="autoRaise">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="toolButtonAppointmentFindNext">
+              <property name="toolTip">
+               <string>Find Next</string>
+              </property>
+              <property name="autoRaise">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="labelAppointmentFindStatus">
               <property name="text">
-               <string>Mail To:</string>
+               <string/>
+              </property>
+              <property name="margin">
+               <number>4</number>
               </property>
              </widget>
             </item>
            </layout>
-          </item>
-         </layout>
-        </item>
-       </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="tabContacts">
+        <attribute name="title">
+         <string>Contacts</string>
+        </attribute>
+        <layout class="QGridLayout" name="gridLayout_3">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <item row="0" column="0">
+          <layout class="QVBoxLayout" name="verticalLayout_2">
+           <property name="spacing">
+            <number>0</number>
+           </property>
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QTableView" name="tableViewContacts">
+             <property name="frameShape">
+              <enum>QFrame::NoFrame</enum>
+             </property>
+             <property name="frameShadow">
+              <enum>QFrame::Plain</enum>
+             </property>
+             <property name="lineWidth">
+              <number>0</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QWidget" name="widgetContactFindBar" native="true">
+             <layout class="QHBoxLayout" name="horizontalLayoutContactFind">
+              <property name="spacing">
+               <number>0</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QToolButton" name="toolButtonCloseContactFind">
+                <property name="toolTip">
+                 <string>Close Find Bar</string>
+                </property>
+                <property name="icon">
+                 <iconset theme="window-close">
+                  <normaloff>.</normaloff>.</iconset>
+                </property>
+                <property name="autoRaise">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="lineEditContactFind">
+                <property name="clearButtonEnabled">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QToolButton" name="toolButtonContactFindPrev">
+                <property name="toolTip">
+                 <string>Find Previous</string>
+                </property>
+                <property name="autoRaise">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QToolButton" name="toolButtonContactFindNext">
+                <property name="toolTip">
+                 <string>Find Next</string>
+                </property>
+                <property name="autoRaise">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="labelContactFindStatus">
+                <property name="text">
+                 <string/>
+                </property>
+                <property name="margin">
+                 <number>4</number>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
       </widget>
      </widget>
     </item>
@@ -128,55 +506,64 @@
      <y>0</y>
      <width>1145</width>
      <height>39</height>
-    </rect>
+   </rect>
    </property>
-   <widget class="QMenu" name="menuFile">
+   <widget class="QMenu" name="menuNew">
     <property name="title">
-     <string>File</string>
-    </property>
-    <addaction name="actionImport_Appointments"/>
-    <addaction name="actionExport_Appointments"/>
-    <addaction name="separator"/>
-    <addaction name="actionImport_Contacts"/>
-    <addaction name="actionExport_Contacts"/>
-    <addaction name="separator"/>
-    <addaction name="actionExit"/>
-   </widget>
-   <widget class="QMenu" name="menuEdit">
-    <property name="title">
-     <string>Edit</string>
-    </property>
-    <addaction name="actionDelete_All_Appointments"/>
-    <addaction name="actionDelete_All_Contacts"/>
-    <addaction name="separator"/>
-    <addaction name="actionPreferences"/>
-   </widget>
-   <widget class="QMenu" name="menuActions">
-    <property name="title">
-     <string>Actions</string>
+     <string>New</string>
     </property>
     <addaction name="actionNew_Appointment"/>
+    <addaction name="actionNew_Task"/>
     <addaction name="actionNew_Contact"/>
-    <addaction name="separator"/>
-    <addaction name="actionGeneerate_Repeat_Appointments"/>
    </widget>
-   <widget class="QMenu" name="menuTools">
-    <property name="title">
-     <string>Tools</string>
-    </property>
-    <addaction name="actionUpcoming_Schedule"/>
-    <addaction name="actionCheck_For_Birthdays"/>
+   <widget class="QMenu" name="menuFile">
+   <property name="title">
+    <string>File</string>
+   </property>
+   <addaction name="actionNew_Window"/>
+   <addaction name="actionClose_Window"/>
+   <addaction name="separator"/>
+   <addaction name="actionNew_Appointment"/>
+   <addaction name="actionNew_Task"/>
+   <addaction name="actionNew_Contact"/>
+   <addaction name="separator"/>
+   <addaction name="actionImport_Appointments"/>
+   <addaction name="actionExport_Appointments"/>
+   <addaction name="separator"/>
+   <addaction name="actionImport_Contacts"/>
+   <addaction name="actionExport_Contacts"/>
+   <addaction name="separator"/>
+   <addaction name="actionExport_PDF"/>
+   <addaction name="actionPrint_Preview"/>
+   <addaction name="actionPrint"/>
+   <addaction name="separator"/>
+   <addaction name="actionExit"/>
    </widget>
-   <widget class="QMenu" name="menuHelp">
-    <property name="title">
-     <string>Help</string>
-    </property>
-    <addaction name="actionAbout"/>
-   </widget>
+   <widget class="QMenu" name="menuEdit">
+   <property name="title">
+    <string>Edit</string>
+   </property>
+   <addaction name="actionCut"/>
+   <addaction name="actionCopy"/>
+   <addaction name="actionPaste"/>
+   <addaction name="separator"/>
+   <addaction name="actionDelete"/>
+   <addaction name="separator"/>
+   <addaction name="actionFind"/>
+   <addaction name="actionFind_Next"/>
+   <addaction name="actionFind_Previous"/>
+   <addaction name="separator"/>
+   <addaction name="actionPreferences"/>
+  </widget>
    <widget class="QMenu" name="menuView">
     <property name="title">
      <string>View</string>
     </property>
+    <addaction name="actionSide_Panel"/>
+    <addaction name="actionQuick_Full_View"/>
+    <addaction name="separator"/>
+    <addaction name="actionRefresh"/>
+    <addaction name="separator"/>
     <addaction name="actionPrevious_Month"/>
     <addaction name="actionToday"/>
     <addaction name="actionNext_Month"/>
@@ -187,6 +574,30 @@
     <addaction name="actionIncrease_Font"/>
     <addaction name="actionDecrease_Font"/>
     <addaction name="actionReset_Font"/>
+   </widget>
+   <widget class="QMenu" name="menuTools">
+    <property name="title">
+     <string>Tools</string>
+    </property>
+    <addaction name="actionUpcoming_Schedule"/>
+    <addaction name="actionCheck_For_Birthdays"/>
+    <addaction name="separator"/>
+    <addaction name="actionAccounts"/>
+   </widget>
+   <widget class="QMenu" name="menuActions">
+    <property name="title">
+     <string>Actions</string>
+    </property>
+    <addaction name="actionNew_Appointment"/>
+    <addaction name="actionNew_Task"/>
+    <addaction name="actionNew_Contact"/>
+    <addaction name="actionMail_To"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Help</string>
+    </property>
+    <addaction name="actionAbout"/>
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuEdit"/>
@@ -220,9 +631,16 @@
    <addaction name="actionToday"/>
    <addaction name="actionNext_Month"/>
    <addaction name="separator"/>
+   <addaction name="actionRefresh"/>
+   <addaction name="actionFind"/>
+   <addaction name="actionPrint"/>
+   <addaction name="separator"/>
+   <addaction name="actionSide_Panel"/>
    <addaction name="actionQuick_Full_View"/>
   </widget>
-  <widget class="QStatusBar" name="statusBar"/>
+  <widget class="QStatusBar" name="statusBar">
+   <widget class="QLabel" name="itemCountLabel"/>
+  </widget>
   <action name="actionExit">
    <property name="icon">
     <iconset theme="application-exit">
@@ -230,24 +648,6 @@
    </property>
    <property name="text">
     <string>Exit</string>
-   </property>
-  </action>
-  <action name="actionDelete_All_Appointments">
-   <property name="icon">
-    <iconset theme="edit-delete">
-     <normaloff>.</normaloff>.</iconset>
-   </property>
-   <property name="text">
-    <string>Delete All Appointments</string>
-   </property>
-  </action>
-  <action name="actionDelete_All_Contacts">
-   <property name="icon">
-    <iconset theme="edit-delete">
-     <normaloff>.</normaloff>.</iconset>
-   </property>
-   <property name="text">
-    <string>Delete All Contacts</string>
    </property>
   </action>
   <action name="actionNew_Appointment">
@@ -259,22 +659,139 @@
     <string>New Appointment</string>
    </property>
   </action>
-  <action name="actionGeneerate_Repeat_Appointments">
+  <action name="actionNew_Window">
+   <property name="icon">
+    <iconset theme="window-new">
+     <normaloff>.</normaloff>.</iconset>
+   </property>
+   <property name="text">
+    <string>New Window</string>
+   </property>
+  </action>
+  <action name="actionClose_Window">
+   <property name="icon">
+    <iconset theme="window-close">
+     <normaloff>.</normaloff>.</iconset>
+   </property>
+   <property name="text">
+    <string>Close Window</string>
+   </property>
+  </action>
+  <action name="actionNew_Task">
+   <property name="text">
+    <string>New Task</string>
+   </property>
+  </action>
+  <action name="actionPrint">
+   <property name="icon">
+    <iconset theme="document-print">
+     <normaloff>.</normaloff>.</iconset>
+   </property>
+   <property name="text">
+    <string>Print</string>
+   </property>
+  </action>
+  <action name="actionExport_PDF">
+   <property name="text">
+    <string>Export PDF...</string>
+   </property>
+  </action>
+  <action name="actionPrint_Preview">
+   <property name="icon">
+    <iconset theme="document-print-preview">
+     <normaloff>.</normaloff>.</iconset>
+   </property>
+   <property name="text">
+    <string>Print Preview...</string>
+   </property>
+  </action>
+  <action name="actionDelete">
+   <property name="icon">
+    <iconset theme="edit-delete">
+     <normaloff>.</normaloff>.</iconset>
+    </property>
+   <property name="text">
+    <string>Delete</string>
+   </property>
+  </action>
+  <action name="actionCut">
+   <property name="icon">
+    <iconset theme="edit-cut">
+     <normaloff>.</normaloff>.</iconset>
+   </property>
+   <property name="text">
+    <string>Cut</string>
+   </property>
+  </action>
+  <action name="actionCopy">
+   <property name="icon">
+    <iconset theme="edit-copy">
+     <normaloff>.</normaloff>.</iconset>
+   </property>
+   <property name="text">
+    <string>Copy</string>
+   </property>
+  </action>
+  <action name="actionPaste">
+   <property name="icon">
+    <iconset theme="edit-paste">
+     <normaloff>.</normaloff>.</iconset>
+   </property>
+   <property name="text">
+    <string>Paste</string>
+   </property>
+  </action>
+  <action name="actionFind">
+   <property name="icon">
+    <iconset theme="edit-find">
+     <normaloff>.</normaloff>.</iconset>
+   </property>
+   <property name="text">
+    <string>Find</string>
+   </property>
+  </action>
+  <action name="actionFind_Next">
+   <property name="text">
+    <string>Find Next</string>
+   </property>
+  </action>
+  <action name="actionFind_Previous">
+   <property name="text">
+    <string>Find Previous</string>
+   </property>
+  </action>
+  <action name="actionRefresh">
    <property name="icon">
     <iconset theme="view-refresh">
      <normaloff>.</normaloff>.</iconset>
    </property>
    <property name="text">
-    <string>Generate Repeat Appointments</string>
+    <string>Refresh</string>
    </property>
   </action>
-  <action name="actionUpcoming_Schedule">
+  <action name="actionSide_Panel">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>S&amp;ide Panel</string>
+   </property>
+  </action>
+  <action name="actionQuick_Full_View">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
    <property name="icon">
-    <iconset theme="view-calendar-upcoming-events">
+    <iconset theme="view-list-details">
      <normaloff>.</normaloff>.</iconset>
    </property>
    <property name="text">
-    <string>Upcoming Schedule</string>
+    <string>Full View</string>
+   </property>
+  </action>
+  <action name="actionUpcoming_Schedule">
+   <property name="text">
+    <string>Upcoming Schedule...</string>
    </property>
   </action>
   <action name="actionNew_Contact">
@@ -286,13 +803,18 @@
     <string>New Contact</string>
    </property>
   </action>
-  <action name="actionCheck_For_Birthdays">
+  <action name="actionMail_To">
    <property name="icon">
-    <iconset theme="view-calendar-birthday">
+    <iconset theme="mail-message-new">
      <normaloff>.</normaloff>.</iconset>
    </property>
    <property name="text">
-    <string>Upcoming Birthdays</string>
+    <string>Mail To...</string>
+   </property>
+  </action>
+  <action name="actionCheck_For_Birthdays">
+   <property name="text">
+    <string>Upcoming Birthdays...</string>
    </property>
   </action>
   <action name="actionNext_Month">
@@ -314,10 +836,6 @@
    </property>
   </action>
   <action name="actionToday">
-   <property name="icon">
-    <iconset theme="go-jump-today">
-     <normaloff>.</normaloff>.</iconset>
-   </property>
    <property name="text">
     <string>Today</string>
    </property>
@@ -332,37 +850,21 @@
    </property>
   </action>
   <action name="actionExport_Appointments">
-   <property name="icon">
-    <iconset theme="document-export">
-     <normaloff>.</normaloff>.</iconset>
-   </property>
    <property name="text">
     <string>Export Appointments</string>
    </property>
   </action>
   <action name="actionImport_Appointments">
-   <property name="icon">
-    <iconset theme="document-import">
-     <normaloff>.</normaloff>.</iconset>
-   </property>
    <property name="text">
     <string>Import Appointments</string>
    </property>
   </action>
   <action name="actionExport_Contacts">
-   <property name="icon">
-    <iconset theme="document-export">
-     <normaloff>.</normaloff>.</iconset>
-   </property>
    <property name="text">
     <string>Export Contacts</string>
    </property>
   </action>
   <action name="actionImport_Contacts">
-   <property name="icon">
-    <iconset theme="document-import">
-     <normaloff>.</normaloff>.</iconset>
-   </property>
    <property name="text">
     <string>Import Contacts</string>
    </property>
@@ -376,13 +878,22 @@
     <string>Preferences</string>
    </property>
   </action>
+  <action name="actionAccounts">
+   <property name="icon">
+    <iconset theme="document-properties">
+     <normaloff>.</normaloff>.</iconset>
+    </property>
+   <property name="text">
+    <string>Accounts...</string>
+   </property>
+  </action>
   <action name="actionIncrease_Font">
    <property name="icon">
     <iconset theme="zoom-in">
      <normaloff>.</normaloff>.</iconset>
    </property>
    <property name="text">
-    <string>Increase Font Size</string>
+    <string>Increase Font</string>
    </property>
   </action>
   <action name="actionDecrease_Font">
@@ -391,7 +902,7 @@
      <normaloff>.</normaloff>.</iconset>
    </property>
    <property name="text">
-    <string>Decrease Font Size</string>
+    <string>Decrease Font</string>
    </property>
   </action>
   <action name="actionReset_Font">
@@ -400,16 +911,12 @@
      <normaloff>.</normaloff>.</iconset>
    </property>
    <property name="text">
-    <string>Reset Font Size</string>
+    <string>Reset Font</string>
    </property>
   </action>
   <action name="actionShow_Birthdays">
    <property name="checkable">
     <bool>true</bool>
-   </property>
-   <property name="icon">
-    <iconset theme="view-calendar-birthday">
-     <normaloff>.</normaloff>.</iconset>
    </property>
    <property name="text">
     <string>Show Birthdays</string>
@@ -423,20 +930,20 @@
     <string>Show Holidays</string>
    </property>
   </action>
-  <action name="actionQuick_Full_View">
-   <property name="checkable">
-    <bool>true</bool>
-   </property>
-   <property name="icon">
-    <iconset theme="view-list-details">
-     <normaloff>.</normaloff>.</iconset>
-   </property>
-   <property name="text">
-    <string>Quick/Full View</string>
-   </property>
-  </action>
  </widget>
  <layoutdefault spacing="6" margin="11"/>
+ <customwidgets>
+  <customwidget>
+   <class>MonthCalendarWidget</class>
+   <extends>QCalendarWidget</extends>
+   <header>monthcalendarwidget.h</header>
+  </customwidget>
+  <customwidget>
+   <class>DayTimelineWidget</class>
+   <extends>QAbstractScrollArea</extends>
+   <header>daytimelinewidget.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

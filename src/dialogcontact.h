@@ -19,11 +19,14 @@
 #ifndef DIALOGCONTACT_H
 #define DIALOGCONTACT_H
 
+#include "contacteditordata.h"
+
 #include <QDialog>
 #include <QDate>
 #include <QDebug>
+#include <QList>
 #include <QMessageBox>
-#include "contact.h"
+#include <QPair>
 
 namespace Ui {
 class DialogContact;
@@ -35,9 +38,10 @@ class DialogContact : public QDialog
 
 public:
     explicit DialogContact(QWidget *parent = nullptr);
-
-   explicit DialogContact(Contact *theContact=nullptr, QWidget *parent = nullptr);
     ~DialogContact();
+
+    ContactEditorData data() const;
+    void setData(const ContactEditorData &data);
 
     QString firstName; //=QLatin1String("");
     QString middleNames;//=QLatin1String("");
@@ -50,6 +54,8 @@ public:
     QString getMiddleNames();
     QString getLastName();
     QString getEmail();
+    QString getCollectionId() const;
+    void setCollectionOptions(const QList<QPair<QString, QString>> &collections, int currentIndex);
     QDate getBirthDate();
     int getAddToCalendar();
 
@@ -61,7 +67,6 @@ public:
     QString postcode; //=QLatin1String("");
     QString country; //=QLatin1String("");
     QString phoneNumber; //could have + code
-    bool deleteRequested=false;
     int addToCalendar=0;
 
     QString getStreet();
@@ -71,7 +76,6 @@ public:
     QString getPostcode();
     QString getCountry();
     QString getPhoneNumber();
-    bool getDeleteRequested();
 
     //Set externally with setLabelTranslations
     QString t_dialog_title;
@@ -79,6 +83,7 @@ public:
     QString t_mid_name;
     QString t_last_name;
     QString t_email;
+    QString t_collection;
     QString t_street;
     QString t_district;
     QString t_city;
@@ -90,13 +95,13 @@ public:
     QString t_born_on;
     QString t_birthday_unknown;
     QString t_add_to_calendar;
-    QString t_delete;
 
     void setDialogTitleTranslation(QString translation);
     void setFirstNameTranslation(QString translation);
     void setMidNameTranslation(QString translation);
     void setLastNameTranslation(QString translation);
     void setEmailTranslation(QString translation);
+    void setCollectionTranslation(QString translation);
     void setStreetTranslation(QString translation);
     void setDistrictTranslation(QString translation);
     void setCityTranslation(QString translation);
@@ -108,20 +113,17 @@ public:
     void setBornOnTranslation(QString translation);
     void setBirthdayUnknownTranslation(QString translation);
     void setAddToCalendarTranslation(QString translation);
-    void setDeleteTranslation(QString translation);
 
     void setLabelTranslations();
 
 
-private slots:
+private Q_SLOTS:
         void accept();
         void on_checkBoxBirthdayUnknown_stateChanged(int arg1);
 
         void on_dateEditBirthDate_userDateChanged(const QDate &date);
 
         void on_checkBoxAddBirthdayToCal_stateChanged(int arg1);
-
-        void on_checkBoxDelete_stateChanged(int arg1);
 
 private:
     Ui::DialogContact *ui;

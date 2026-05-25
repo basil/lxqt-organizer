@@ -17,9 +17,23 @@
  ***************************************************************************/
 #include "lxqtorganizerapplication.h"
 
+#include <QtGlobal>
 
 int main(int argc, char *argv[])
 {
+    bool cliPrint = false;
+    for (int i = 1; i < argc; ++i) {
+        if (qstrcmp(argv[i], "-print") == 0
+                || qstrcmp(argv[i], "-list") == 0
+                || qstrcmp(argv[i], "-show") == 0) {
+            cliPrint = true;
+            break;
+        }
+    }
+    if (cliPrint) {
+        qputenv("QT_QPA_PLATFORM", QByteArrayLiteral("offscreen"));
+    }
+
     LXQtOrganizerApplication application(argc, argv);
     return application.init() ? application.exec() : 0;
 }

@@ -11,66 +11,182 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Upcoming Schedule</string>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
-   <item row="0" column="0">
-    <layout class="QVBoxLayout" name="verticalLayout">
-     <item>
-      <layout class="QHBoxLayout" name="horizontalLayout">
-       <item>
-        <widget class="QLabel" name="labelSchedule">
-         <property name="text">
-          <string>Upcoming  Schedule For: </string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="labelDate">
-         <property name="font">
-          <font>
-           <weight>75</weight>
-           <bold>true</bold>
-          </font>
-         </property>
-         <property name="text">
-          <string>Date</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <widget class="QListView" name="listViewSchedule"/>
-     </item>
-    </layout>
+  <property name="sizeGripEnabled">
+   <bool>true</bool>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="filtersGroupBox">
+     <property name="title">
+      <string>Filters</string>
+     </property>
+     <layout class="QGridLayout" name="filtersLayout" columnstretch="0,0,0,1,0">
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelStartDate">
+        <property name="text">
+         <string>&amp;Start</string>
+        </property>
+        <property name="buddy">
+         <cstring>dateEditStart</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QDateEdit" name="dateEditStart">
+        <property name="calendarPopup">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="labelRange">
+        <property name="text">
+         <string>&amp;Range</string>
+        </property>
+        <property name="buddy">
+         <cstring>comboBoxRange</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QComboBox" name="comboBoxRange"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelCollection">
+        <property name="text">
+         <string>&amp;Calendar</string>
+        </property>
+        <property name="buddy">
+         <cstring>comboBoxCollection</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1" colspan="3">
+       <widget class="QComboBox" name="comboBoxCollection"/>
+      </item>
+      <item row="0" column="4" rowspan="2">
+       <layout class="QHBoxLayout" name="actionsLayout">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QPushButton" name="pushButtonRefresh">
+          <property name="text">
+           <string>Refresh</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButtonExportPdf">
+          <property name="text">
+           <string>Export PDF...</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButtonPrintPreview">
+          <property name="text">
+           <string>Print Preview...</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButtonPrint">
+          <property name="text">
+           <string>Print</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
    </item>
-   <item row="1" column="0">
+   <item>
+    <widget class="QLabel" name="labelSchedule">
+     <property name="text">
+      <string>Upcoming Schedule</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTreeWidget" name="treeWidgetSchedule">
+     <property name="alternatingRowColors">
+      <bool>true</bool>
+     </property>
+     <property name="rootIsDecorated">
+      <bool>false</bool>
+     </property>
+     <property name="uniformRowHeights">
+      <bool>true</bool>
+     </property>
+     <property name="itemsExpandable">
+      <bool>false</bool>
+     </property>
+     <attribute name="headerDefaultSectionSize">
+      <number>140</number>
+     </attribute>
+     <column>
+      <property name="text">
+       <string>Date</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Time</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Item</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Location / Notes</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Calendar</string>
+      </property>
+     </column>
+    </widget>
+   </item>
+   <item>
     <widget class="QDialogButtonBox" name="buttonBox">
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
      </property>
      <property name="standardButtons">
-      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+      <set>QDialogButtonBox::Close</set>
      </property>
     </widget>
    </item>
   </layout>
  </widget>
  <resources/>
+ <tabstops>
+  <tabstop>dateEditStart</tabstop>
+  <tabstop>comboBoxRange</tabstop>
+  <tabstop>comboBoxCollection</tabstop>
+  <tabstop>pushButtonRefresh</tabstop>
+  <tabstop>pushButtonExportPdf</tabstop>
+  <tabstop>pushButtonPrintPreview</tabstop>
+  <tabstop>pushButtonPrint</tabstop>
+  <tabstop>treeWidgetSchedule</tabstop>
+ </tabstops>
  <connections>
   <connection>
    <sender>buttonBox</sender>
