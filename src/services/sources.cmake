@@ -1,0 +1,25 @@
+set(LXQT_ORGANIZER_SERVICES_HEADERS
+    src/services/calendarmover.h
+    src/services/eventreader.h
+    src/services/eventservice.h
+    src/services/completedfuture.h
+    src/services/collectioncatalog.h
+    src/services/collectionconfigstore.h
+    src/services/collectiondiscovery.h
+    src/services/collectionhealthservice.h
+    src/services/collectionservice.h
+    src/services/contactservice.h
+    src/services/taskservice.h
+)
+
+set(LXQT_ORGANIZER_SERVICES_SOURCES
+    src/services/eventreader.cpp
+    src/services/eventservice.cpp
+    src/services/collectioncatalog.cpp
+    src/services/collectionconfigstore.cpp
+    src/services/collectiondiscovery.cpp
+    src/services/collectionhealthservice.cpp
+    src/services/collectionservice.cpp
+    src/services/contactservice.cpp
+    src/services/taskservice.cpp
+)
